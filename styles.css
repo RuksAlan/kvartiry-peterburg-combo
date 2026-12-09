@@ -567,3 +567,44 @@ dialog button { margin-top: 1.5rem; }
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
   :is(button, .button, .segmented span, .service-link, .mobile-tariff-total):is(:hover,:focus-visible), .segmented label:hover span, .expert:hover .portrait, .expert:hover img, .expert:focus-within img { transform: none; }
 }
+
+/* Navigation between the builder and the service catalogue */
+.page-links, .catalog-tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.6rem; }
+.page-links a, .catalog-tabs a { padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 2rem; font-size: .95rem; }
+.page-links a[aria-current], .catalog-tabs a[aria-current] { color: #ffba68; border-color: #936123; background: #392d21; }
+#guide-title { margin-bottom: 1.6rem; }
+.catalog-link { display: inline-block; color: var(--accent); margin: .55rem 0 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.format-note { margin: .75rem 0; padding: 1rem 1.25rem; background: var(--raised); border-radius: 1rem; }
+.catalog-main { padding-block: clamp(2rem,4vw,4rem); }
+.catalog-header, .catalog-footer { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; }
+.catalog-header { padding-block: .8rem; }
+.catalog-main .breadcrumbs li + li::before { content: "/"; margin-right: .55rem; color: var(--muted); }
+.catalog-lead { max-width: 62ch; margin-block: 1rem 2rem; color: var(--muted); }
+.catalog-group { margin: 2.5rem 0; }
+.catalog-group h2, .detail-grid h2 { font-size: clamp(1.3rem,2vw,2rem); margin-bottom: 1rem; }
+.service-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: .85rem; }
+.catalog-card { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; border: 1px solid var(--line); background: var(--surface); border-radius: 1.2rem; padding: clamp(1rem,2vw,1.6rem); transition: border-color var(--motion), background var(--motion); }
+.catalog-card:is(:hover,:focus-visible) { border-color: var(--accent); background: var(--raised); }
+.catalog-card h3, .service-work h3 { font-size: 1.14rem; }
+.catalog-card p, #service-copy p, #service-copy ul { color: var(--muted); }
+.catalog-action { margin-top: auto; padding-top: .55rem; font-size: .9rem; color: var(--accent); }
+.detail-grid { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); align-items: start; gap: clamp(1rem,4vw,4.5rem); margin-bottom: 2rem; }
+.service-estimate { position: sticky; top: 8rem; padding: clamp(1.15rem,2vw,2rem); }
+.service-estimate .amount { display: block; margin-top: .8rem; font-size: clamp(1.8rem,3vw,3rem); }
+.service-estimate .button { margin: 1rem 0 .4rem; }
+.service-estimate .catalog-link { display: block; width: fit-content; }
+#estimate-help, #selection-status { font-size: .93rem; color: var(--muted); }
+#service-copy > :is(h2,h3):not(:first-child) { margin-top: 1.8rem; }
+.service-work, .service-question { border-bottom: 1px solid var(--line); padding: .9rem 0; }
+.service-question summary { cursor: pointer; font-weight: 600; }
+.service-question p { margin-top: .6rem; }
+.services-page .agency-footer { padding-block: 2rem; }
+@media (max-width: 767px) {
+  .detail-grid { display: flex; flex-direction: column; }
+  .service-estimate { position: static; order: -1; width: 100%; }
+  .page-links, .catalog-tabs { justify-content: center; }
+  .services-page h1, .catalog-lead { text-align: center; }
+  .catalog-footer { flex-wrap: wrap; justify-content: center; text-align: center; }
+  .catalog-header .logo { width: clamp(6.5rem,28vw,10rem); }
+  .catalog-header .header-phone { font-size: .9rem; }
+}

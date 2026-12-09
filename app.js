@@ -531,6 +531,6 @@ all("[data-tariff-entry]").forEach(link => link.addEventListener("click", () => 
     byId("service-groups").children[1].open = true;
   }
 }));
-chooseTask("let");
+chooseTask(tariffBuilder.role === "buy" ? "buy" : "sell", false);
 updateCheck();
 if (location.hash === "#check") showCheck();

@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151618">
-  <title>Квартиры Санкт-Петербурга — расчёты и сопровождение сделки</title>
-  <link rel="icon" href="assets/mark.webp">
-  <link rel="stylesheet" href="styles.css">
-  <script src="tariff-data.js" defer></script>
-  <script src="tariff.js" defer></script>
-  <script src="app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Комбо-тариф — Квартиры Санкт-Петербурга</title>
+<link rel="icon" href="assets/mark.webp">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="combo.css">
+<link rel="stylesheet" href="combo-page.css">
+<script src="tariff-data.js" defer></script><script src="tariff-store.js" defer></script><script src="combo-common.js" defer></script><script src="combo.js" defer></script>
+<script defer src="combo-page.js"></script>
 </head>
-<body id="top">
-  <header class="header">
+<body class="combo-site combo-page" id="top">
+<header class="header">
     <div class="wrap header-inner">
       <a href="https://kvartiry-peterburg.ru/" aria-label="Главная агентства"><img class="logo" width="221" height="80" src="assets/agency-logo.svg" alt="Квартиры Санкт-Петербурга"></a>
       <div class="header-contacts">
@@ -25,199 +25,182 @@
         <a href="https://kvartiry-peterburg.ru/">Главная</a>
         <details><summary>Компания</summary><div class="submenu"><a href="https://kvartiry-peterburg.ru/komanda">Наша команда</a></div></details>
         <details><summary>Услуги</summary><div class="submenu services-menu">
+          <a href="services.html">Все услуги комбо-тарифа</a>
           <details><summary>Покупка</summary><div class="submenu"><a href="https://kvartiry-peterburg.ru/page-is-under-development/">Купить новостройку</a><a href="https://kvartiry-peterburg.ru/uslugi/pokupka/">Купить жилое или коммерческое помещение</a></div></details>
           <details><summary>Продажа</summary><div class="submenu"><a href="https://kvartiry-peterburg.ru/uslugi/prodazha/">Продажа жилой и коммерческой недвижимости</a><a href="https://kvartiry-peterburg.ru/uslugi/prodazha-srochnyj-vykup/">Продажа / срочный выкуп</a></div></details>
           <a href="https://kvartiry-peterburg.ru/uslugi/soprovozhdenie/">Юридическое сопровождение</a>
-          <a href="#calculations" data-mortgage-link>Ипотека</a>
+          <a href="services.html?side=buy&amp;service=odobrenie-ipoteki">Ипотека</a>
           <details><summary>Аренда</summary><div class="submenu"><a href="https://kvartiry-peterburg.ru/uslugi/arenda-sdat/">Сдать</a><a href="https://kvartiry-peterburg.ru/uslugi/arenda-snyat/">Снять</a><a href="https://kvartiry-peterburg.ru/uslugi/sdat-vyshe-rynka/">Сдать выше рынка</a></div></details>
           <a href="https://kvartiry-peterburg.ru/page-is-under-development/">Служба приема гостей</a>
         </div></details>
-        <details><summary>Прайс</summary><div class="submenu"><a href="#tariff">Комбо-тариф</a><a href="https://kvartiry-peterburg.ru/price/">Прайс</a></div></details>
+        <details><summary>Прайс</summary><div class="submenu"><a href="#builder">Комбо-тариф</a><a href="https://kvartiry-peterburg.ru/price/">Прайс</a></div></details>
         <a href="https://kvartiry-peterburg.ru/#about_work">Отзывы</a>
         <div class="menu-contacts"><a href="tel:+78122004600">8 (812) 200-46-00</a><p>Санкт-Петербург, Торфяная дорога, 7, БЦ «Гулливер», офис 401</p><button class="button primary" type="button" data-callback>Заказать звонок</button></div>
       </nav>
         <div class="header-tools" aria-label="Быстрые действия">
           <button type="button" data-open="site-search" title="Поиск по сайту агентства"><img src="assets/search.svg" alt=""><span>Поиск</span></button>
           <button type="button" data-open="favorites" title="Избранные эксперты"><img src="assets/favorites.svg" alt=""><span>Избранное</span></button>
-          <a href="#contact" title="Моя заявка"><img src="assets/account.svg" alt=""><span>Моя заявка</span></a>
+          <a href="#apply" title="Моя заявка"><img src="assets/account.svg" alt=""><span>Моя заявка</span></a>
         </div>
         <button class="menu" type="button" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><span></span></button>
       </div>
     </div>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-          <ol><li><a href="https://kvartiry-peterburg.ru/">Главная</a></li><li aria-current="page"><span aria-hidden="true">-</span>Конструктор тарифа</li></ol>
-        </nav>
-        <div class="section-head"><h1>Что вы хотите сделать<br> <span class="title-accent">с недвижимостью</span>?</h1><p>Выберите задачу — сайт покажет нужные расчёты, этапы сделки и экспертов, которые ведут именно такие сделки в Петербурге с 2013 года.</p></div>
-        <div class="tasks" aria-label="Выберите задачу">
-          <button data-task="buy"><strong>Купить</strong><span>Посчитать ипотеку и проверить квартиру до задатка</span></button>
-          <button data-task="sell"><strong>Продать</strong><span>Продать безопасно или срочно, без потери в цене</span></button>
-          <button data-task="let" aria-pressed="true"><strong>Сдать</strong><span>Узнать, сколько можно получать по программе «выше рынка»</span></button>
-          <button data-task="rent"><strong>Снять</strong><span>Найти квартиру без сюрпризов в договоре</span></button>
-        </div>
-        <div class="recommend"><p id="task-hint"></p><a class="button primary glow" id="task-action" href="#calculations">Посчитать доход</a></div>
-      </div>
-    </section>
-    <section id="tariff-guide" aria-labelledby="guide-title"><div class="wrap">
-      <h2 id="guide-title"><span class="title-accent">Конструктор</span> тарифа</h2>
-      <div class="editorial-grid guide-grid">
-        <video controls playsinline preload="none" poster="assets/tariff-poster.webp" aria-label="Видео агентства о выборе тарифа и работе с конструктором">
-          <source src="assets/tariff-guide.mp4" type="video/mp4">
-          <a href="assets/tariff-guide.mp4">Открыть видео о тарифах</a>
-        </video>
-        <div class="editorial-copy">
-          <h3>Сколько помощи нужно в вашей сделке?</h3>
-          <p>Иногда достаточно одной консультации или помощи с бронированием квартиры. В другой сделке ошибка в документах может обойтись дороже полного сопровождения.</p>
-          <p><strong>Комбо-тариф</strong> позволяет поручить агенту отдельные задачи. Если покупатель уже найден, можно заказать проверку договора и помощь с регистрацией.</p>
-          <p><strong>Эксклюзив</strong> подходит, когда вы хотите передать агенту весь процесс — от первых переговоров до завершения сделки.</p>
-          <p>Посмотрите видео о двух форматах сопровождения. В конструкторе можно открыть описание каждой услуги, собрать свой набор и сравнить его стоимость с эксклюзивом.</p>
-          <a class="button primary" href="#tariff">Сравнить тарифы</a>
-        </div>
-      </div>
-    </div></section>
-    <section id="tariff"><div class="wrap">
-      <div class="section-head"><h2>Соберите свой <span class="title-accent">комбо-тариф</span></h2><p>Выберите услуги на нужных этапах сделки и сравните сумму со стоимостью полного сопровождения.</p></div>
-      <div class="tariff-layout">
-        <div class="tariff-editor">
-          <fieldset class="tariff-settings panel"><legend>Какую сделку планируете?</legend>
-            <div class="segmented" id="tariff-roles">
-              <label><input type="radio" name="deal-role" value="sell" checked><span>Продать</span></label>
-              <label><input type="radio" name="deal-role" value="buy"><span>Купить</span></label>
-              <label><input type="radio" name="deal-role" value="both"><span>Продать и купить</span></label>
-            </div>
-            <div class="property-inputs">
-              <label id="sell-property">Стоимость продажи, ₽<input id="sell-budget" inputmode="numeric" maxlength="19" placeholder="Например, 12 000 000" aria-describedby="sell-error"><small id="sell-error" hidden>Введите положительную сумму в рублях.</small></label>
-              <label id="buy-property" hidden>Стоимость покупки, ₽<input id="buy-budget" inputmode="numeric" maxlength="19" placeholder="Например, 12 000 000" aria-describedby="buy-error"><small id="buy-error" hidden>Введите положительную сумму в рублях.</small></label>
-            </div>
-          </fieldset>
-          <div id="tariff-sides" class="segmented" role="group" aria-label="Настроить сторону сделки" hidden><button type="button" data-side="sell">Услуги продавца</button><button type="button" data-side="buy">Услуги покупателя</button></div>
-          <fieldset class="plan-field"><legend id="plan-label">Формат сопровождения</legend><div class="segmented">
-            <label><input type="radio" name="tariff-plan" value="combo" checked><span>Комбо · по услугам</span></label>
-            <label><input type="radio" name="tariff-plan" value="exclusive"><span>Эксклюзив · всё включено</span></label>
-          </div></fieldset>
-          <div id="service-groups"></div>
-          <a class="mobile-tariff-total" href="#tariff-summary">К итогу расчёта <b id="mobile-tariff-price"></b></a>
-        </div>
-        <aside id="tariff-summary" class="panel tariff-total" aria-label="Расчёт тарифа">
-          <h3>Ваше сопровождение</h3>
-          <p id="tariff-description"></p><output class="amount" id="tariff-total" aria-live="polite"></output>
-          <dl class="tariff-comparison"><div><dt>Услуги по отдельности</dt><dd id="combo-total"></dd></div><div><dt>Эксклюзив «Всё включено»</dt><dd id="exclusive-total"></dd></div></dl>
-          <p id="tariff-note"></p><div id="tariff-selection" hidden><h4>Состав расчёта</h4><div id="tariff-lines"></div></div>
-          <a href="#contact" id="tariff-apply" class="button primary">Обсудить сопровождение</a>
-        </aside>
-      </div>
-    </div></section>
-    <section id="calculations">
-      <div class="wrap">
-        <div class="section-head"><h2><span class="title-accent">Посчитайте</span> сделку до&nbsp;встречи с&nbsp;агентом</h2><p>Цифры можно двигать. Результат расчёта попадёт в заявку, и эксперт позвонит уже с готовыми вариантами.</p></div>
-        <div class="tabs" role="tablist" aria-label="Вид расчёта">
-          <button role="tab" id="tab-mortgage" aria-controls="mortgage">Ипотека</button>
-          <button role="tab" id="tab-income" aria-controls="income">Доход от сдачи</button>
-          <button role="tab" id="tab-check" aria-controls="check">Проверка квартиры</button>
-        </div>
-        <div class="pair" id="mortgage" role="tabpanel" aria-labelledby="tab-mortgage" hidden>
-          <div class="panel">
-            <h3>Параметры ипотеки</h3>
-            <div id="loan-inputs"></div>
-            <div class="presets" aria-label="Пример ипотечной ставки"><button data-rate="6">Семейная · 6%</button><button data-rate="2">Дальневосточная · 2%</button><button data-rate="20">Рыночная · 20%</button></div>
-          </div>
-          <div class="panel result">
-            <p>Платёж в месяц</p><strong class="amount" id="payment"></strong>
-            <p>Банки обычно хотят, чтобы платёж был не больше половины дохода: нужен доход от <span id="salary"></span> в месяц.</p>
-            <div class="loan-breakdown">
-              <div class="loan-ring" aria-hidden="true"><span id="principal-percent"></span></div>
-              <dl><div><dt>Сумма кредита</dt><dd id="principal"></dd></div><div><dt>Проценты за весь срок</dt><dd id="interest"></dd></div></dl>
-            </div>
-            <p class="fineprint">Ставки приведены для примера — условия программ и банков меняются, эксперт уточнит актуальные.</p>
-            <a href="#contact" class="button primary">Подобрать квартиру под этот платёж</a>
-            <a href="#tariff" class="tariff-link" data-tariff-entry="mortgage">Рассчитать сопровождение покупки</a>
-          </div>
-        </div>
-        <div class="pair" id="income" role="tabpanel" aria-labelledby="tab-income">
-          <div class="panel">
-            <h3>Условия сдачи</h3>
-            <div id="rent-inputs"></div>
-            <p>Программа «Сдать выше рынка» — сдаём квартиру до 20% дороже рыночной ставки. Ниже — сравнение вашего годового дохода.</p>
-          </div>
-          <div class="panel result"><p>Доход в год по программе, до</p><strong class="amount" id="annual"></strong>
-            <p>На <span id="gain"></span> больше, чем при сдаче самостоятельно</p>
-            <div class="comparison"><div><span>Сами</span><span class="track"><i id="solo-bar"></i></span><b id="solo"></b></div><div><span>По программе</span><span class="track program"></span><b id="program-total"></b></div></div>
-            <p class="fineprint">«Сами» — рыночная ставка минус месяцы простоя. «По программе» — ставка до +20% и 12 месяцев, если квартира сдаётся без перерыва. Реальный результат зависит от квартиры.</p>
-            <a href="#contact" class="button primary">Узнать ставку для моей квартиры</a>
-          </div>
-        </div>
-        <div class="pair" id="check" role="tabpanel" aria-labelledby="tab-check" hidden>
-          <div class="panel"><h3>Проверка квартиры до задатка</h3><p>Что вы хотите проверить вместе с экспертом?</p><div id="check-options"></div></div>
-          <div class="panel result"><p>Ваша заявка на проверку</p><h3 id="check-title">Проверка квартиры</h3><div class="check-progress"><span>Выбрано вопросов</span><b id="check-count"></b><progress id="check-meter" aria-label="Выбранные вопросы"></progress></div><p id="check-empty">Отметьте вопросы, которые нужно разобрать до внесения задатка.</p><ul id="check-summary" aria-label="Выбранные вопросы" aria-live="polite"></ul><a class="button primary" href="#contact">Обсудить проверку</a><a href="#tariff" class="tariff-link" data-tariff-entry="check">Посмотреть услуги проверки и цены</a></div>
-        </div>
-      </div>
-    </section>
-    <section id="agency" aria-labelledby="agency-title"><div class="wrap">
-      <h2 id="agency-title"><span class="title-accent">Экспертное</span> агентство недвижимости</h2>
-      <div class="editorial-grid agency-grid">
-        <div class="editorial-copy">
-          <h3>Что можно поручить риелтору</h3>
-          <p>При покупке или продаже квартиры в Петербурге агент помогает на каждом этапе. В сопровождение входят:</p>
-          <ul>
-            <li>поиск квартиры по вашим требованиям;</li>
-            <li>размещение рекламы и проведение показов;</li>
-            <li>проверка документов и прав на недвижимость;</li>
-            <li>переговоры с другой стороной;</li>
-            <li>составление договора купли-продажи;</li>
-            <li>сопровождение до регистрации перехода права.</li>
-          </ul>
-          <h3>Как определяется стоимость</h3>
-          <p>В комбо-тарифе у каждой услуги фиксированная цена. Вы платите за выбранные задачи. Например, при встречной покупке можно поручить агенту согласование двух сделок, а при ипотеке — проверку документов. Отдельную помощь также можно выбрать для квартиры с обременением или сделки с участием органов опеки.</p>
-          <a class="button primary glow" href="#tariff">Сравнить стоимость сопровождения</a>
-        </div>
-        <img src="assets/agency.jpg" width="1536" height="1024" loading="lazy" alt="Вечерняя улица Санкт-Петербурга с освещёнными окнами и фонарями">
-      </div>
-    </div></section>
-    <section id="experts"><div class="wrap">
-      <div class="experts-head"><div><h2><span class="title-accent">Эксперты</span>, которые ведут вашу сделку</h2><p id="expert-count"></p></div><a class="button secondary glow" href="#contact">Записаться на консультацию</a></div>
-      <div class="experts-grid" id="people"></div>
-    </div></section>
-    <section id="contact"><div class="wrap">
-      <div class="section-head"><h2>Эксперт перезвонит <span class="title-accent">с готовым планом</span></h2><p>Ваши расчёты попадут в заявку. Оставьте номер и выберите удобное время для звонка.</p></div>
-      <div class="pair contact-layout">
-      <section class="panel brief-panel" aria-labelledby="brief-title">
-        <div class="brief-head"><h3 id="brief-title">Ваш расчёт</h3><strong id="brief-task"></strong></div>
-        <div id="brief"></div>
-      </section>
-      <form class="panel" id="request">
-        <h3>Обратный звонок</h3>
-        <label>Как к вам обращаться<input name="name" autocomplete="name" required maxlength="80"></label>
-        <label>Телефон<input name="phone" type="tel" autocomplete="tel" required placeholder="+7" maxlength="25"></label>
-        <label>Когда удобно созвониться<input name="time" placeholder="Например, сегодня после 18:00" maxlength="120"></label>
-        <p class="fineprint">Нажимая кнопку, вы соглашаетесь на обработку персональных данных и с <button class="text-link" type="button" id="privacy-open">политикой конфиденциальности</button>.</p>
-        <p id="draft-notice" role="status" hidden>Расчёт изменился</p>
-        <button class="button primary" type="submit"><span id="request-label">Отправить заявку<span class="request-context">&nbsp;с расчётами</span></span><span id="updated-draft-label" hidden>Открыть обновлённое письмо</span></button>
-        <p id="form-status" role="status" hidden>Заявка подготовлена. Подтвердите отправку в почтовом приложении. <a id="draft-retry" class="text-link">Открыть письмо ещё раз</a></p>
-      </form>
-      </div>
-      <address class="contact-strip"><div><small>Телефон</small><a href="tel:+78122004600">8 (812) 200-46-00</a></div><div><small>Электронная почта</small><a href="mailto:info@kvartiry-peterburg.ru">info@kvartiry-peterburg.ru</a></div><div><small>Офис в Санкт-Петербурге</small><span>Торфяная дорога, 7, БЦ «Гулливер», офис 401</span></div></address>
-    </div></section>
-  </main>
-  <footer id="footer" class="agency-footer"><div class="wrap">
-    <section id="consultation" class="footer-consult" aria-labelledby="consult-title">
+  </header><main><section class="hero"><div class="wrap"><nav class="breadcrumbs" aria-label="Хлебные крошки">
+  <ol>
+    <li><a href="https://kvartiry-peterburg.ru/"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5.5 9v11h5v-6h3v6h5V9"/></svg>Главная</a></li>
+    <li aria-current="page">Комбо-тариф</li>
+  </ol>
+</nav><div class="hero-grid">
+<div class="hero-copy">
+<div class="eyebrow">Конструктор тарифа</div>
+<h1><span class="headline-line">Не переплачивать —</span> <span class="headline-line">и при этом не рисковать.</span></h1>
+<p>Выберите только нужные услуги риелтора или доверьте агентству сопровождение всей сделки.</p>
+<ul class="hero-benefits">
+<li>Вы сами выбираете услуги</li>
+<li>Знаете стоимость до заключения договора</li>
+<li>Сравниваете с полным сопровождением</li>
+</ul>
+<div class="actions"><a class="btn primary" href="#builder">Рассчитать и сравнить стоимость</a></div>
+</div>
+<div class="hero-video">
+<div class="video-frame" id="video-frame">
+<video id="tariff-video" playsinline controls preload="none" hidden src="assets/tariff-guide.mp4"></video><button class="video-cover" id="play-guide" aria-label="Смотреть видео о комбо-тарифе"><span class="video-kicker">ВИДЕО О ТАРИФЕ</span><span class="play-circle" aria-hidden="true"></span><span class="video-title">Как работает комбо-тариф</span><span class="video-sub">Как выбрать свой формат сопровождения</span></button>
+</div>
+<div class="video-caption">
+<span>Посмотрите, как устроен комбо-тариф</span><a href="https://kvartiry-peterburg.ru/combo/" target="_blank" rel="noopener">Оригинал ↗</a>
+</div>
+<p id="video-error" hidden>Не удалось загрузить ролик. <a href="https://kvartiry-peterburg.ru/combo/" target="_blank" rel="noopener">Открыть видео на действующем сайте ↗</a></p>
+</div>
+<div class="formats">
+<a class="format" data-format="combo" href="#builder"><span class="num">ВЫБИРАЕТЕ САМИ</span><b>Комбо-тариф</b><span class="format-desc">Оплачиваете только те услуги, которые нужны вам.</span></a>
+<a class="format" data-format="exclusive" href="#builder"><span class="num">ДЕЛЕГИРУЕТЕ АГЕНТСТВУ</span><b>Эксклюзив</b><span class="format-desc">Поручаете агентству комплексное сопровождение по договору.</span></a>
+</div>
+</div></div></section>
+<div class="wrap consultation-wrap">
+<section id="consultation" class="footer-consult" aria-labelledby="consult-title">
       <div class="consult-copy"><h2 id="consult-title">Нужна индивидуальная <span class="title-accent">консультация</span>?</h2>
         <p>Обсудите свою сделку с экспертом агентства.</p>
         <button class="button primary" type="button" data-callback>Получить консультацию</button>
       </div>
       <img class="consult-photo" src="assets/agency.jpg" alt="" loading="lazy" width="1536" height="1024">
     </section>
+</div>
+<section class="section" id="builder"><div class="wrap">
+<div class="section-header">
+<h2>Соберите свой комбо-тариф</h2>
+<p>Выбирайте услуги в любом порядке. Стоимость обновляется сразу.</p>
+<span class="context">Предварительный расчёт · демонстрационные цены</span>
+</div>
+<div class="layout">
+<div>
+<div class="panel">
+<span class="label">Ваша задача</span><div id="roles" class="segment">
+<button data-role="sell" aria-pressed="true">Продать</button><button data-role="buy" aria-pressed="false">Купить</button><button data-role="both" aria-pressed="false">Продать и купить</button>
+</div>
+<div class="budgets one" id="budgets">
+<label class="budget" id="budget-sell"><span class="label">Стоимость продажи, ₽</span><input id="sell" inputmode="numeric" maxlength="19" aria-label="Стоимость продажи" placeholder="Например, 12 000 000"></label><label class="budget" id="budget-buy" hidden><span class="label">Стоимость покупки, ₽</span><input id="buy" inputmode="numeric" maxlength="19" aria-label="Стоимость покупки" placeholder="Например, 12 000 000"></label>
+</div>
+<div id="sides" class="segment side-tabs" hidden>
+<button data-side="sell" aria-pressed="true">Продажа<small id="side-sell"></small></button><button data-side="buy" aria-pressed="false">Покупка<small id="side-buy"></small></button>
+</div>
+<div class="plan-block">
+<span class="label" id="plan-label">Формат сопровождения</span><div id="plans" class="segment plan">
+<button data-plan="combo" aria-pressed="true">Комбо-тариф</button><button data-plan="exclusive" aria-pressed="false">Эксклюзив</button>
+</div>
+<p class="plan-note" id="plan-note">Выберите одну или несколько услуг.</p>
+</div>
+</div>
+<a class="review-link" href="services.html">Посмотреть все страницы услуг →</a><div id="groups"></div>
+<div id="recommend" hidden></div>
+<div id="exclusive-info" class="exclusive-info" hidden>
+<h3>Эксклюзивное сопровождение</h3>
+<p>Передайте организацию сделки агентству. Вместо отдельных модулей — комплексное сопровождение по согласованному договору.</p>
+<div class="exclusive-amount" id="exclusive-side-amount">—</div>
+<p id="exclusive-side-rate"></p>
+<div class="format-difference">
+<b>Меньше самостоятельной работы</b><p>Вместо отдельных задач — согласованный комплекс работ по договору. Не нужно выбирать каждый модуль.</p>
+</div>
+<p style="margin-top:12px">Точный состав работ согласуется с агентством. Ваш выбор комбо сохранён для сравнения.</p>
+<button class="btn" id="back-combo">Вернуться к выбору услуг</button>
+</div>
+<p class="hint">Полный состав работ и видео доступны по ссылке в карточке услуги. Возможные пересечения модулей проверяет специалист перед договором.</p>
+</div>
+<aside class="panel summary-panel" id="summary"><div class="summary-heading"><h3>Ваше сопровождение</h3>
+<div class="total-label" id="total-label">Выбранный формат</div>
+<div class="amount" id="total" aria-live="polite">0 ₽</div>
+<p class="empty" id="summary-note">Выберите необходимые услуги.</p></div>
+<div class="compare">
+<div>
+<small>Комбо-тариф</small><strong id="combo-total">0 ₽</strong>
+</div>
+<div>
+<small>Эксклюзив</small><strong id="exclusive-total">—</strong>
+</div>
+</div>
+<p class="disclaimer">Это разные объёмы сопровождения, а не сравнение одинаковых услуг.</p>
+<div class="splitline"></div>
+<div class="lines" id="lines"></div>
+<button class="btn primary" id="request">Посмотреть мой расчёт</button><div class="tools">
+<button class="btn" id="download">Сохранить PDF</button><button class="btn" id="copy">Поделиться</button><button class="btn" id="reset">Сбросить</button>
+</div>
+<div class="status" id="status" role="status"></div>
+<p class="disclaimer">Расчёт предварительный. Внешние расходы, условия и состав работ уточняются до заключения договора.</p></aside>
+</div>
+</div></section>
+<section class="faq" id="faq"><div class="wrap">
+<h2>Что важно знать</h2>
+<div class="faq-grid">
+<div class="faq-column">
+<article class="faq-item"><h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-answer-1">Можно заказать только одну услугу?</button></h3><div class="faq-answer" id="faq-answer-1" inert><div><p>Да, комбо позволяет выбрать нужный модуль, не покупая комплексное сопровождение.</p></div></div></article>
+<article class="faq-item"><h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-answer-2">Можно сочетать форматы при продаже и покупке?</button></h3><div class="faq-answer" id="faq-answer-2" inert><div><p>Для покупки и продажи можно выбрать разные форматы. Специалист подтвердит состав работ и условия перед договором.</p></div></div></article>
+</div>
+<div class="faq-column">
+<article class="faq-item"><h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-answer-3">Чем отличается экспресс-проверка от экспертизы?</button></h3><div class="faq-answer" id="faq-answer-3" inert><div><p>Экспресс-проверка ограничена предоставленными документами. Юридическая экспертиза предусматривает более развёрнутый анализ и письменное заключение.</p>
+<p><a href="services.html?side=buy&amp;service=ekspress-proverka-obekta">Экспресс-проверка →</a> · <a href="services.html?side=buy&amp;service=yuridicheskaya-ekspertiza1">Юридическая экспертиза →</a></p></div></div></article>
+<article class="faq-item"><h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-answer-4">Как заключить договор?</button></h3><div class="faq-answer" id="faq-answer-4" inert><div><p>Сформируйте расчёт и обсудите перечень услуг со специалистом агентства.</p></div></div></article>
+</div>
+</div>
+</div></section><section class="section trust" id="experts"><div class="wrap trust-grid">
+<div>
+<div class="eyebrow">Ваши эксперты по недвижимости</div>
+<h2>Профессиональная помощь на нужном этапе</h2>
+<p>Работаем в Санкт-Петербурге и Ленинградской области с 2013 года. Познакомьтесь с нашей командой и отзывами клиентов.</p>
+<div class="actions">
+<a class="btn" href="https://kvartiry-peterburg.ru/komanda/" target="_blank" rel="noopener">Наша команда ↗</a><a class="btn" href="https://kvartiry-peterburg.ru/#about_work" target="_blank" rel="noopener">Отзывы клиентов ↗</a>
+</div>
+</div>
+<div class="trust-points"><div class="team-strip" id="combo-team"></div><div class="trust-notes"><div>
+<b>Понятный состав работ</b><p>Согласуем перечень услуг и условия до заключения договора.</p>
+</div><div><b>Выбор за вами</b><p>От отдельного модуля до комплексного сопровождения.</p></div></div>
+</div>
+</div></section><section class="section apply" id="apply"><div class="wrap apply-grid">
+<div class="apply-intro">
+<div class="eyebrow">Обсудим вашу сделку</div>
+<h2>Оставить заявку</h2>
+<p>Не знаете, какие услуги выбрать? Расскажите о своей ситуации — специалист поможет определить необходимый объём сопровождения.</p>
+<p class="hint">Можно обратиться без предварительного расчёта.</p>
+</div>
+<form id="general-form" class="lead-form panel">
+<h3>Контактные данные</h3>
+<label>Ваше имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться?" required></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label><fieldset class="task-choices"><legend>Ваша задача</legend><div class="task-options">
+<label><input type="radio" name="task" value="Продать" checked><span>Продать</span></label>
+<label><input type="radio" name="task" value="Купить"><span>Купить</span></label>
+<label><input type="radio" name="task" value="Продать и купить"><span>Продать и купить</span></label>
+<label><input type="radio" name="task" value="Нужна консультация"><span>Нужна консультация</span></label>
+</div></fieldset><label>Комментарий (необязательно)<textarea name="comment" rows="3" placeholder="Расскажите о вашей ситуации"></textarea></label><p class="form-note">После нажатия откроется письмо в агентство. Проверьте данные и отправьте его из почтового приложения.</p>
+<button class="btn primary" type="submit">Открыть письмо в агентство</button><div class="form-status" role="status"></div>
+</form>
+</div></section></main><footer id="footer" class="agency-footer"><div class="wrap">
+    
     <div class="footer-columns">
       <div class="footer-brand"><a href="https://kvartiry-peterburg.ru/"><img width="270" height="97" src="assets/agency-footer-logo.svg" alt="Квартиры Санкт-Петербурга"></a></div>
       <nav aria-label="О компании">
         <h3><span>Компания</span><button class="footer-toggle" type="button" aria-controls="footer-company" aria-expanded="true">Компания</button></h3>
-        <div class="footer-items" id="footer-company"><a href="#agency">О компании</a><a href="#experts">Наша команда</a><a href="https://kvartiry-peterburg.ru/novosti/">Новости</a><a href="https://kvartiry-peterburg.ru/page-is-under-development/">Вакансии</a><a href="https://kvartiry-peterburg.ru/vopros_otvet/">Вопрос-ответ</a></div>
+        <div class="footer-items" id="footer-company"><a href="https://kvartiry-peterburg.ru/">О компании</a><a href="#experts">Наша команда</a><a href="https://kvartiry-peterburg.ru/novosti/">Новости</a><a href="https://kvartiry-peterburg.ru/page-is-under-development/">Вакансии</a><a href="https://kvartiry-peterburg.ru/vopros_otvet/">Вопрос-ответ</a></div>
       </nav>
       <nav aria-label="Услуги по покупке и продаже">
         <h3><span>Покупка и продажа</span><button class="footer-toggle" type="button" aria-controls="footer-services" aria-expanded="true">Покупка и продажа</button></h3>
-        <div class="footer-items" id="footer-services"><a href="https://kvartiry-peterburg.ru/page-is-under-development/">Купить новостройку</a><a href="https://kvartiry-peterburg.ru/uslugi/pokupka/">Купить жилое или коммерческое помещение</a><a href="https://kvartiry-peterburg.ru/uslugi/prodazha/">Продажа жилой и коммерческой недвижимости</a><a href="https://kvartiry-peterburg.ru/uslugi/prodazha-srochnyj-vykup/">Продажа / срочный выкуп</a><a href="https://kvartiry-peterburg.ru/uslugi/soprovozhdenie/">Юридическое сопровождение</a><a href="#calculations" data-mortgage-link>Ипотека</a></div>
+        <div class="footer-items" id="footer-services"><a href="https://kvartiry-peterburg.ru/page-is-under-development/">Купить новостройку</a><a href="https://kvartiry-peterburg.ru/uslugi/pokupka/">Купить жилое или коммерческое помещение</a><a href="https://kvartiry-peterburg.ru/uslugi/prodazha/">Продажа жилой и коммерческой недвижимости</a><a href="https://kvartiry-peterburg.ru/uslugi/prodazha-srochnyj-vykup/">Продажа / срочный выкуп</a><a href="https://kvartiry-peterburg.ru/uslugi/soprovozhdenie/">Юридическое сопровождение</a><a href="services.html?side=buy&amp;service=odobrenie-ipoteki">Ипотека</a></div>
       </nav>
       <nav aria-label="Аренда и другие услуги">
         <h3><span>Аренда</span><button class="footer-toggle" type="button" aria-controls="footer-rent" aria-expanded="true">Аренда</button></h3>
@@ -242,19 +225,55 @@
       <a href="https://kvartiry-peterburg.ru/privacy-policy/">Политика конфиденциальности</a>
       <a class="button secondary back-to-top" href="#top"><span aria-hidden="true">↑</span> Вернуться в начало</a>
     </div>
-  </div></footer>
-  <nav class="section-dock" aria-label="Разделы страницы"><a href="#tariff">Комбо-тариф</a><a href="#calculations">Расчет сделки</a><a href="#experts">Эксперты</a><a href="#consultation">Консультация</a></nav>
-  <div class="call-widget">
+  </div></footer><div class="mobile-dock dock-hidden">
+<div class="dock-total">
+<small><span id="dock-count">Выбрано 0 услуг</span></small><strong id="dock-total">0 ₽</strong>
+</div>
+<button class="btn primary" id="dock-open">Мой тариф ↑</button>
+</div>
+<div class="call-widget">
     <button type="button" class="call-toggle" aria-label="Способы звонка" aria-expanded="false" aria-controls="call-options"><img src="assets/phone.svg" alt=""></button>
     <div id="call-options" hidden>
       <a href="tel:+78122004600"><strong>Позвонить по телефону</strong><small>8 (812) 200-46-00</small></a>
       <a href="https://wa.me/79110829931" target="_blank" rel="noopener"><strong>Позвонить в WhatsApp</strong><small>Откройте чат и нажмите значок звонка</small></a>
     </div>
   </div>
-  <dialog id="privacy"><h3>Политика конфиденциальности</h3><p>Введённые данные и расчёты используются для подготовки письма агентству. После нажатия кнопки откроется ваш почтовый клиент. Проверьте письмо и подтвердите отправку в нём.</p><button type="button" class="button secondary" id="privacy-close">Закрыть</button></dialog>
-  <dialog id="callback" aria-label="Обратный звонок"><button type="button" class="button secondary close-dialog">Закрыть</button></dialog>
-  <dialog id="site-search" aria-labelledby="search-title"><h3 id="search-title">Поиск по сайту агентства</h3><form action="https://kvartiry-peterburg.ru/" method="get"><label>Что найти?<input type="search" name="s" required placeholder="Например, срочный выкуп"></label><button class="button primary" type="submit">Найти</button></form><button class="button secondary close-dialog" type="button">Закрыть</button></dialog>
-  <dialog id="favorites" aria-labelledby="favorites-title"><h3 id="favorites-title">Избранные эксперты</h3><div id="favorite-list"></div><button type="button" class="button secondary close-dialog">Закрыть</button></dialog>
-  <dialog id="expert-dialog" aria-labelledby="expert-name"><h3 id="expert-name"></h3><p id="expert-role"></p><div class="dialog-actions"><a class="button primary" id="choose-expert" href="#contact">Записаться на консультацию</a><button type="button" class="button secondary" id="favorite-expert" aria-pressed="false">В избранное</button><button type="button" class="button secondary" id="expert-close">Закрыть</button></div></dialog>
+<dialog class="result-dialog" id="request-dialog"><button class="close" id="close" aria-label="Закрыть">×</button><div class="eyebrow">Квартиры Санкт-Петербурга</div>
+<h3>Ваш персональный расчёт</h3>
+<p>Выбранные услуги и стоимость сопровождения.</p>
+<div class="result-amount" id="result-amount">—</div>
+<div class="result-scroll">
+<div id="result-lines" class="result-lines"></div>
+<div class="compare result-compare">
+<div>
+<small>Комбо · выбранные услуги</small><strong id="result-combo">—</strong>
+</div>
+<div>
+<small>Эксклюзив</small><strong id="result-ex">—</strong>
+</div>
+</div>
+<p class="disclaimer">Разный объём сопровождения. Расчёт предварительный, не оферта.</p>
+<pre id="request-text" hidden></pre>
+</div>
+<div class="result-actions">
+<button class="btn primary" id="send-estimate">Отправить заявку с расчётом</button><div class="tools">
+<button class="btn" id="dialog-download">Сохранить PDF</button><button class="btn" id="dialog-share">Поделиться</button>
+</div>
+<button class="btn" id="edit-estimate">Продолжить выбор услуг</button>
+</div></dialog>
+<dialog id="lead-dialog" class="result-dialog"><button class="close" id="lead-close" aria-label="Закрыть">×</button><div class="eyebrow">Заявка с расчётом</div>
+<h3>Отправить заявку в агентство</h3>
+<div class="lead-estimate">
+<span>Выбранное сопровождение</span><strong id="lead-total">—</strong><small id="lead-count"></small>
+</div>
+<form id="estimate-form" class="lead-form">
+<label>Ваше имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться?" required></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label><label>Комментарий (необязательно)<textarea name="comment" rows="3" placeholder="Дополнительные пожелания"></textarea></label><p class="form-note">После нажатия откроется письмо в агентство. Проверьте данные и отправьте его из почтового приложения.</p>
+<button class="btn primary" type="submit">Открыть письмо в агентство</button><div class="form-status" role="status"></div>
+</form>
+<button class="btn" id="lead-back">Вернуться к расчёту</button></dialog>
+<dialog id="callback" aria-label="Обратный звонок"><h3>Обратный звонок</h3><button type="button" class="button secondary close-dialog">Закрыть</button></dialog>
+<dialog id="favorites" aria-labelledby="favorites-title"><h3 id="favorites-title">Избранные эксперты</h3><div id="favorite-list"></div><button type="button" class="button secondary close-dialog">Закрыть</button></dialog>
+<dialog id="site-search" aria-labelledby="search-title"><h3 id="search-title">Поиск по сайту агентства</h3><form action="https://kvartiry-peterburg.ru/" method="get"><label>Что найти?<input type="search" name="s" required placeholder="Например, срочный выкуп"></label><button class="button primary" type="submit">Найти</button></form><button class="button secondary close-dialog" type="button">Закрыть</button></dialog>
+<dialog id="expert-dialog" aria-labelledby="expert-name"><h3 id="expert-name"></h3><p id="expert-role"></p><div class="dialog-actions"><a class="button primary" id="choose-expert" href="#apply">Записаться на консультацию</a><button type="button" class="button secondary" id="favorite-expert" aria-pressed="false">В избранное</button><button type="button" class="button secondary" id="expert-close">Закрыть</button></div></dialog>
 </body>
 </html>

@@ -2,23 +2,44 @@
 
 const tariffBuilder = (() => {
   const get = id => document.getElementById(id);
-  const money = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", maximumFractionDigits: 0 });
   const names = { sell: "Продажа", buy: "Покупка" };
-  const phases = {
-    sell: ["Поиск покупателя", "Подготовка к продаже", "Сделка и передача"],
-    buy: ["Поиск квартиры", "Проверка и подготовка", "Сделка и передача"]
-  };
+  const { phases, format, sum } = tariffStore;
   const plan = { sell: "combo", buy: "combo" };
   const picks = { sell: new Set(), buy: new Set() };
   const editedBudgets = new Set();
   let role = "sell";
   let side = "sell";
 
+  function persist() {
+    const budget = {};
+    const chosen = {};
+    for (const key of ["sell", "buy"]) {
+      budget[key] = get(key + "-budget").value;
+      chosen[key] = [...picks[key]].map(i => tariffStore.slug(tariffCatalog[key][i]));
+    }
+    tariffStore.save({ role, side, budget, plan, picks: chosen });
+  }
+
+  function restore() {
+    const saved = tariffStore.read();
+    role = saved.role;
+    side = saved.side;
+    for (const key of ["sell", "buy"]) {
+      get(key + "-budget").value = saved.budget[key];
+      plan[key] = saved.plan[key];
+      picks[key].clear();
+      tariffCatalog[key].forEach((item, index) => {
+        if (saved.picks[key].includes(tariffStore.slug(item))) picks[key].add(index);
+      });
+    }
+    document.querySelector('[name="deal-role"][value="' + role + '"]').checked = true;
+    renderServices();
+    update();
+  }
+
   function estimate(key) {
-    const raw = get(key + "-budget").value.replace(/\s/g, "");
-    const price = /^\d{1,15}$/.test(raw) ? Number(raw) : 0;
-    const bounds = [10e6, 20e6, 30e6, 40e6, Infinity];
-    const band = bounds.findIndex(limit => price <= limit);
+    const price = tariffStore.price(get(key + "-budget").value);
+    const band = tariffStore.band(price);
     const paired = role === "both";
     const rateKey = paired ? (key === "sell" ? "pairedSell" : "pairedBuy") : key;
     const [percent, minimum] = exclusiveRates[rateKey][band];
@@ -26,15 +47,14 @@ const tariffBuilder = (() => {
     const full = plan[key] === "exclusive";
     const services = tariffCatalog[key].map((item, i) => ({
       ...item,
-      cost: (paired && item.pairedPrices ? item.pairedPrices : item.prices)[band],
+      cost: tariffStore.cost(item, band, paired),
       selected: full || picks[key].has(i)
     }));
     const selected = services.filter(service => service.selected);
-    const combo = selected.reduce((sum, item) => sum + item.cost, 0);
+    const combo = sum(selected.map(item => item.cost));
     return { key, price, percent, minimum, exclusive, full, services, selected, combo, total: full ? exclusive : combo };
   }
   const estimates = () => (role === "both" ? ["sell", "buy"] : [role]).map(estimate);
-  const format = value => money.format(value);
   const planName = part => part.full ? "Эксклюзив" : "Комбо";
 
   function renderServices() {
@@ -50,7 +70,7 @@ const tariffBuilder = (() => {
         const hintId = "service-hint-" + side + "-" + index;
         row.innerHTML = `
           <label><input type="checkbox" value="${index}" aria-describedby="${hintId}"><span>${item.title}</span><b class="service-included" hidden>Включено</b></label>
-          <a class="service-link" href="${item.link}" target="_blank" rel="noopener" aria-label="Подробнее об услуге: ${item.title}">Подробнее <span aria-hidden="true">↗</span></a>
+          <a class="service-link" href="${tariffStore.url(side, item)}" aria-label="Подробнее об услуге: ${item.title}">Подробнее <span aria-hidden="true">→</span></a>
           <div class="service-hint"><p id="${hintId}">${item.description}</p></div>`;
         group.append(row);
       });
@@ -86,13 +106,17 @@ const tariffBuilder = (() => {
       el.textContent = services.filter(item => item.selected).length + " / " + services.length;
     });
     const count = parts.reduce((n, part) => n + part.selected.length, 0);
-    const sum = field => valid ? format(parts.reduce((n, part) => n + part[field], 0)) : "—";
+    const totalLabel = field => valid ? format(sum(parts.map(part => part[field]))) : "—";
     get("tariff-description").textContent = parts.map(part => names[part.key] + " · " + planName(part)).join(" / ");
-    get("tariff-total").textContent = sum("total");
-    get("mobile-tariff-price").textContent = sum("total");
-    get("combo-total").textContent = sum("combo");
-    get("exclusive-total").textContent = sum("exclusive");
+    get("tariff-total").textContent = totalLabel("total");
+    get("mobile-tariff-price").textContent = totalLabel("total");
+    get("combo-total").textContent = totalLabel("combo");
+    get("exclusive-total").textContent = totalLabel("exclusive");
     get("tariff-note").textContent = !valid ? "Для расчёта укажите стоимость " + (role === "both" ? "обоих объектов." : role === "sell" ? "продажи." : "покупки.") : !count ? "Отметьте нужные услуги или выберите полное сопровождение." : "Услуг в расчёте: " + count + ". Эксперт уточнит условия перед договором.";
+    if (valid && parts.some(part => part.total === null)) {
+      get("tariff-note").textContent = "Стоимость одной из выбранных услуг уточнит эксперт. Она включена в заявку.";
+    }
+    get("exclusive-info").hidden = !current.full;
     get("tariff-apply").textContent = count ? "Включить тариф в заявку" : "Обсудить сопровождение";
     get("tariff-selection").hidden = !count;
     get("tariff-lines").replaceChildren(...parts.filter(part => part.selected.length).map(part => {
@@ -126,10 +150,12 @@ const tariffBuilder = (() => {
     role = value;
     side = nextSide;
     document.querySelector('[name="deal-role"][value="' + role + '"]').checked = true;
+    persist();
     if (changedSide) renderServices();
     update();
   }
   function notify() {
+    persist();
     document.dispatchEvent(new CustomEvent("tariffchange", { detail: role }));
   }
   get("tariff-roles").addEventListener("change", event => { setRole(event.target.value); notify(); });
@@ -137,6 +163,7 @@ const tariffBuilder = (() => {
     const button = event.target.closest("[data-side]");
     if (!button || side === button.dataset.side) return;
     side = button.dataset.side;
+    persist();
     renderServices();
     update();
   });
@@ -173,8 +200,10 @@ const tariffBuilder = (() => {
       get(missing.key + "-budget").focus();
     } else notify();
   });
-  renderServices();
-  update();
+  restore();
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) { restore(); notify(); }
+  });
   return {
     setRole,
     get role() { return role; },
@@ -185,10 +214,10 @@ const tariffBuilder = (() => {
       const rows = parts.map(part => {
         const budget = part.price ? format(part.price) : "стоимость уточнить";
         const amount = part.price ? format(part.total) : "сумма уточняется";
-        const items = part.full ? ["Все услуги включены"] : part.selected.map(item => item.title);
+        const items = part.full ? ["Все услуги включены"] : part.selected.map(item => item.cost === null ? item.title + " — Уточнить" : item.title);
         return { title: names[part.key] + " · " + planName(part), value: amount, detail: "Стоимость объекта " + budget, items: items.length ? items : ["Услуги не выбраны"] };
       });
-      if (parts.every(part => part.price)) rows.push({ title: "Итого за сопровождение", value: format(parts.reduce((n, part) => n + part.total, 0)) });
+      if (parts.every(part => part.price)) rows.push({ title: "Итого за сопровождение", value: format(sum(parts.map(part => part.total))) });
       return rows;
     }
   };

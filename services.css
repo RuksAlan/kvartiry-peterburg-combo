@@ -1,0 +1,124 @@
+.services-page #service-page { padding-top: clamp(1.25rem, 2.2vw, 2.5rem); }
+.services-page .breadcrumbs { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
+.services-page .breadcrumbs ol { min-width: 0; overflow: hidden; }
+.services-page .breadcrumbs li:has(a) { flex-shrink: 0; }
+.services-page .breadcrumbs li:nth-child(2):has(a) { position: relative; background: var(--raised); border-right: 1px solid #80613d; }
+.services-page .breadcrumbs li:nth-child(2) a { color: #ffce8b; padding-inline: .75rem; }
+.services-page .breadcrumbs li:nth-child(2) a::before { content: none; }
+.services-page .breadcrumbs li[aria-current] { display: block; min-width: 0; align-content: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.services-page #service-page h1 {
+  margin: 0 0 1rem; text-transform: none; font-size: clamp(1.75rem, 3.25vw, 3.3rem);
+  line-height: 1.12; font-weight: 500; letter-spacing: -.035em;
+}
+.directory-banner {
+  padding: clamp(1.5rem, 4vw, 4rem); border: 1px solid var(--line); border-radius: 1.5rem;
+  background: linear-gradient(90deg, #242527 5%, #242527f2 34%, #24252773 72%, #19191b36),
+    url("assets/agency.jpg") center 56% / cover;
+}
+.directory-banner h1, .directory-banner p { max-width: 24ch; }
+.directory-banner p { max-width: 43ch; color: #f0e9df; }
+.directory-banner .actions { margin-top: 1.5rem; }
+.directory-intro .review-link { margin: .6rem 0 0; }
+.services-page .directory { padding-block: 0; }
+.services-page .directory h2 { margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); }
+.directory-stage + .directory-stage { margin-top: clamp(2rem, 3.8vw, 4rem); }
+.directory-stage h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  margin: 0 0 1rem;
+  padding: .85rem 1rem;
+  border-radius: .85rem;
+  background: linear-gradient(100deg, #42352b, #29292b 70%);
+  color: var(--text);
+  font-size: clamp(1.15rem, 1.65vw, 1.55rem);
+  font-weight: 600;
+}
+.directory-stage h3 span {
+  flex: none;
+  padding: .3rem .6rem;
+  border: 1px solid #87603b;
+  border-radius: 2rem;
+  color: #ffbf74;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.services-page .directory-grid {
+  --columns: 4;
+  --card-gap: clamp(.75rem, 1.2vw, 1.2rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--card-gap);
+  margin: 0;
+}
+.directory-grid > .directory-card {
+  flex: 1 1 calc((100% + var(--card-gap)) / var(--columns) - var(--card-gap) - .1px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1100px) {
+  .services-page .directory-grid { --columns: 2; }
+}
+@media (max-width: 600px) {
+  .services-page .directory-grid { --columns: 1; }
+  .directory-stage h3 { flex-direction: column; align-items: flex-start; }
+}
+.directory-card h4 { line-height: 1.35; }
+.directory-card p { color: var(--muted); font-size: .96rem; }
+.directory-card b { padding-top: .65rem; font-size: .9rem; }
+.services-page .directory-card.is-selected { border-color: #b67d3e; background: linear-gradient(135deg,#3b3228,var(--surface) 72%); }
+.services-page .sp-back { display: inline-flex; align-items: center; min-height: 44px; }
+.services-page .sp-back-row { margin-top: -.8rem; }
+.services-page .sp-hero { padding-top: clamp(1.3rem, 2.5vw, 2.6rem); }
+.services-page #service-page .sp-hero h1 { margin-top: .65rem; }
+.sp-hero-grid, .sp-two { min-width: 0; }
+.sp-hero-grid > *, .sp-two > * { min-width: 0; }
+.services-page .sp-hero-grid { align-items: center; }
+.sp-price { margin-top: 1rem; }
+.services-page .sp-video {
+  isolation: isolate; width: 100%; min-height: 15rem; aspect-ratio: 16 / 9;
+  align-content: end; border-radius: 1.4rem; text-decoration: none;
+  background-image: linear-gradient(0deg,#161719f7,#161719b8 36%,#1617192a 100%),url("assets/agency.jpg");
+}
+.services-page .sp-video .play-circle {
+  position: absolute; top: 40%; left: 50%; translate: -50% -50%; transform: none;
+  width: clamp(48px,5.25vw,72px); font-size: 1.35rem; box-shadow: 0 0 0 .4rem #e695222e;
+}
+.services-page .sp-video strong { font-size: clamp(1.1rem, 1.65vw, 1.55rem); line-height: 1.25; }
+.services-page .sp-video .sp-note { color: #efe7dd; }
+@media (hover: hover) {
+  .services-page .sp-video .play-circle:hover { transform: scale(1.05); box-shadow: var(--glow); }
+  .services-page .directory-grid .directory-card:hover { transform: none; border-color: var(--accent); box-shadow: inset 0 0 1rem #ed96251c; }
+}
+.services-page .sp-card { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.services-page .sp-card h3 { font-size: clamp(1.15rem, 1.65vw, 1.5rem); }
+.services-page .sp-card.current { border-color: #ab763b; }
+.sp-card :is(.sp-number,.sp-compare-label) { margin-bottom: .6rem; color: var(--accent); }
+.sp-result ul { margin-block: 0; }
+.sp-amount, #sp-total-live { margin-top: .65rem; }
+.sp-hero .sp-status:empty, .sp-status:empty, #sp-form .form-status:empty { display: none; }
+.sp-form-sum { border-left: 2px solid var(--accent); background: linear-gradient(100deg,#45372a,var(--raised)); }
+#sp-form-price { color: #ffc078; font-weight: 600; }
+.services-page #sp-form { gap: 1.1rem; }
+.services-page #sp-form textarea { resize: vertical; }
+.services-page #faq .service-questions { grid-template-columns: minmax(0, 1fr); gap: .55rem; overflow: visible; border: 0; }
+.services-page #faq .service-questions .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: .9rem; }
+.services-page #faq .service-questions .faq-item:has([aria-expanded=true]) { border-color: #986e41; }
+.services-page #faq .faq-answer p { max-width: 76ch; }
+@media (min-width: 851px) {
+  .services-page #sp-apply > div { position: sticky; top: calc(var(--combo-header-offset, var(--measured-header, var(--header))) + 1rem); }
+}
+@media (max-width: 850px) {
+  .services-page.menu-open .sp-dock { display: none; }
+  .services-page:has(.sp-dock:not([hidden])) { padding-bottom: max(5.5rem, calc(env(safe-area-inset-bottom) + 5rem)); }
+  .services-page .sp-dock .btn { flex: 0 1 auto; }
+}
+@media (max-width: 600px) {
+  .directory-banner { text-align: center; background-image: linear-gradient(90deg,#202123e8,#202123c4),url("assets/agency.jpg"); }
+  .directory-banner .actions, .sp-hero .sp-actions { justify-content: center; }
+  .services-page .sp-hero-grid > :first-child, .services-page #sp-apply > div { text-align: center; }
+  .services-page .breadcrumbs a, .services-page .breadcrumbs [aria-current] { padding-inline: .7rem; }
+  .services-page .breadcrumbs li:first-child a { padding-right: 1.15rem; }
+  .services-page .sp-dock small { font-size: .75rem; }
+}
