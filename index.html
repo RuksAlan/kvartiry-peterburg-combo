@@ -1,279 +1,668 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Комбо-тариф — Квартиры Санкт-Петербурга</title>
-<link rel="icon" href="assets/mark.webp">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="combo.css">
-<link rel="stylesheet" href="combo-page.css">
-<script src="tariff-data.js" defer></script><script src="tariff-store.js" defer></script><script src="combo-common.js" defer></script><script src="combo.js" defer></script>
-<script defer src="combo-page.js"></script>
-</head>
-<body class="combo-site combo-page" id="top">
-<header class="header">
-    <div class="wrap header-inner">
-      <a href="https://kvartiry-peterburg.ru/" aria-label="Главная агентства"><img class="logo" width="221" height="80" src="assets/agency-logo.svg" alt="Квартиры Санкт-Петербурга"></a>
-      <div class="header-contacts">
-        <span class="header-address">Санкт-Петербург, Торфяная дорога, 7, БЦ «Гулливер», офис 401</span>
-        <a class="header-phone" href="tel:+78122004600">8 (812) 200-46-00</a>
-        <button type="button" class="button primary" data-callback>Заказать звонок</button>
-      </div>
-      <div class="header-bottom">
-      <nav id="navigation" class="agency-nav" aria-label="Меню агентства">
-        <a href="https://kvartiry-peterburg.ru/">Главная</a>
-        <details><summary>Компания</summary><div class="submenu"><a href="https://kvartiry-peterburg.ru/komanda">Наша команда</a></div></details>
-        <details><summary>Услуги</summary><div class="submenu services-menu">
-          <a href="services.html">Все услуги комбо-тарифа</a>
-          <details><summary>Покупка</summary><div class="submenu"><a href="https://kvartiry-peterburg.ru/page-is-under-development/">Купить новостройку</a><a href="https://kvartiry-peterburg.ru/uslugi/pokupka/">Купить жилое или коммерческое помещение</a></div></details>
-          <details><summary>Продажа</summary><div class="submenu"><a href="https://kvartiry-peterburg.ru/uslugi/prodazha/">Продажа жилой и коммерческой недвижимости</a><a href="https://kvartiry-peterburg.ru/uslugi/prodazha-srochnyj-vykup/">Продажа / срочный выкуп</a></div></details>
-          <a href="https://kvartiry-peterburg.ru/uslugi/soprovozhdenie/">Юридическое сопровождение</a>
-          <a href="services.html?side=buy&amp;service=odobrenie-ipoteki">Ипотека</a>
-          <details><summary>Аренда</summary><div class="submenu"><a href="https://kvartiry-peterburg.ru/uslugi/arenda-sdat/">Сдать</a><a href="https://kvartiry-peterburg.ru/uslugi/arenda-snyat/">Снять</a><a href="https://kvartiry-peterburg.ru/uslugi/sdat-vyshe-rynka/">Сдать выше рынка</a></div></details>
-          <a href="https://kvartiry-peterburg.ru/page-is-under-development/">Служба приема гостей</a>
-        </div></details>
-        <details><summary>Прайс</summary><div class="submenu"><a href="#builder">Комбо-тариф</a><a href="https://kvartiry-peterburg.ru/price/">Прайс</a></div></details>
-        <a href="https://kvartiry-peterburg.ru/#about_work">Отзывы</a>
-        <div class="menu-contacts"><a href="tel:+78122004600">8 (812) 200-46-00</a><p>Санкт-Петербург, Торфяная дорога, 7, БЦ «Гулливер», офис 401</p><button class="button primary" type="button" data-callback>Заказать звонок</button></div>
-      </nav>
-        <div class="header-tools" aria-label="Быстрые действия">
-          <button type="button" data-open="site-search" title="Поиск по сайту агентства"><img src="assets/search.svg" alt=""><span>Поиск</span></button>
-          <button type="button" data-open="favorites" title="Избранные эксперты"><img src="assets/favorites.svg" alt=""><span>Избранное</span></button>
-          <a href="#apply" title="Моя заявка"><img src="assets/account.svg" alt=""><span>Моя заявка</span></a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Комбо-тариф — Квартиры Санкт-Петербурга</title>
+    <link rel="icon" href="assets/mark.webp" />
+    <link rel="stylesheet" href="combo-v7.css" />
+    <script src="tariff-data.js" defer></script>
+    <script src="tariff-store.js" defer></script>
+    <script src="combo-common.js" defer></script>
+    <script src="combo.js" defer></script>
+    <script defer src="combo-page.js"></script>
+  </head>
+
+  <body class="combo-page" id="top">
+    <header class="header">
+      <div class="wrap header-inner">
+        <a href="https://kvartiry-peterburg.ru/" aria-label="Главная агентства"
+          ><img
+            class="logo"
+            width="221"
+            height="80"
+            src="assets/agency-logo.svg"
+            alt="Квартиры Санкт-Петербурга"
+        /></a>
+        <div class="header-contacts">
+          <span class="header-address">Санкт-Петербург, Торфяная дорога, 7, БЦ «Гулливер», офис 401</span>
+          <a class="header-phone" href="tel:+78122004600">8 (812) 200-46-00</a>
+          <button type="button" class="btn primary" data-callback>Заказать звонок</button>
         </div>
-        <button class="menu" type="button" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><span></span></button>
+        <div class="header-bottom">
+          <nav id="navigation" class="agency-nav" aria-label="Меню агентства">
+            <a href="https://kvartiry-peterburg.ru/">Главная</a>
+            <details>
+              <summary>Компания</summary>
+              <div class="submenu"><a href="https://kvartiry-peterburg.ru/komanda">Наша команда</a></div>
+            </details>
+            <details>
+              <summary>Услуги</summary>
+              <div class="submenu services-menu">
+                <a href="services.html">Все услуги комбо-тарифа</a>
+                <details>
+                  <summary>Покупка</summary>
+                  <div class="submenu">
+                    <a href="https://kvartiry-peterburg.ru/page-is-under-development/">Купить новостройку</a
+                    ><a href="https://kvartiry-peterburg.ru/uslugi/pokupka/"
+                      >Купить жилое или коммерческое помещение</a
+                    >
+                  </div>
+                </details>
+                <details>
+                  <summary>Продажа</summary>
+                  <div class="submenu">
+                    <a href="https://kvartiry-peterburg.ru/uslugi/prodazha/"
+                      >Продажа жилой и коммерческой недвижимости</a
+                    ><a href="https://kvartiry-peterburg.ru/uslugi/prodazha-srochnyj-vykup/"
+                      >Продажа / срочный выкуп</a
+                    >
+                  </div>
+                </details>
+                <a href="https://kvartiry-peterburg.ru/uslugi/soprovozhdenie/">Юридическое сопровождение</a>
+                <a href="services.html?side=buy&amp;service=odobrenie-ipoteki">Ипотека</a>
+                <details>
+                  <summary>Аренда</summary>
+                  <div class="submenu">
+                    <a href="https://kvartiry-peterburg.ru/uslugi/arenda-sdat/">Сдать</a
+                    ><a href="https://kvartiry-peterburg.ru/uslugi/arenda-snyat/">Снять</a
+                    ><a href="https://kvartiry-peterburg.ru/uslugi/sdat-vyshe-rynka/">Сдать выше рынка</a>
+                  </div>
+                </details>
+                <a href="https://kvartiry-peterburg.ru/page-is-under-development/">Служба приема гостей</a>
+              </div>
+            </details>
+            <details>
+              <summary>Прайс</summary>
+              <div class="submenu">
+                <a href="#builder">Комбо-тариф</a><a href="https://kvartiry-peterburg.ru/price/">Прайс</a>
+              </div>
+            </details>
+            <a href="https://kvartiry-peterburg.ru/#about_work">Отзывы</a>
+            <div class="menu-contacts">
+              <a href="tel:+78122004600">8 (812) 200-46-00</a>
+              <p>Санкт-Петербург, Торфяная дорога, 7, БЦ «Гулливер», офис 401</p>
+              <button class="btn primary" type="button" data-callback>Заказать звонок</button>
+            </div>
+          </nav>
+          <div class="header-tools" aria-label="Быстрые действия">
+            <button type="button" data-open="site-search" title="Поиск по сайту агентства">
+              <img src="assets/search.svg" alt="" /><span>Поиск</span>
+            </button>
+            <button type="button" data-open="favorites" title="Избранные эксперты">
+              <img src="assets/favorites.svg" alt="" /><span>Избранное</span>
+            </button>
+            <a href="#apply" title="Моя заявка"
+              ><img src="assets/account.svg" alt="" /><span>Моя заявка</span></a
+            >
+          </div>
+          <button
+            class="menu"
+            type="button"
+            aria-label="Меню"
+            aria-expanded="false"
+            aria-controls="navigation"
+          >
+            <span></span>
+          </button>
+        </div>
       </div>
-    </div>
-  </header><main><section class="hero"><div class="wrap"><nav class="breadcrumbs" aria-label="Хлебные крошки">
-  <ol>
-    <li><a href="https://kvartiry-peterburg.ru/"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5.5 9v11h5v-6h3v6h5V9"/></svg>Главная</a></li>
-    <li aria-current="page">Комбо-тариф</li>
-  </ol>
-</nav><div class="hero-grid">
-<div class="hero-copy">
-<div class="eyebrow">Конструктор тарифа</div>
-<h1><span class="headline-line">Не переплачивать —</span> <span class="headline-line">и при этом не рисковать.</span></h1>
-<p>Выберите только нужные услуги риелтора или доверьте агентству сопровождение всей сделки.</p>
-<ul class="hero-benefits">
-<li>Вы сами выбираете услуги</li>
-<li>Знаете стоимость до заключения договора</li>
-<li>Сравниваете с полным сопровождением</li>
-</ul>
-<div class="actions"><a class="btn primary" href="#builder">Рассчитать и сравнить стоимость</a></div>
-</div>
-<div class="hero-video">
-<div class="video-frame" id="video-frame">
-<video id="tariff-video" playsinline controls preload="none" hidden src="assets/tariff-guide.mp4"></video><button class="video-cover" id="play-guide" aria-label="Смотреть видео о комбо-тарифе"><span class="video-kicker">ВИДЕО О ТАРИФЕ</span><span class="play-circle" aria-hidden="true"></span><span class="video-title">Как работает комбо-тариф</span><span class="video-sub">Как выбрать свой формат сопровождения</span></button>
-</div>
-<div class="video-caption">
-<span>Посмотрите, как устроен комбо-тариф</span><a href="https://kvartiry-peterburg.ru/combo/" target="_blank" rel="noopener">Оригинал ↗</a>
-</div>
-<p id="video-error" hidden>Не удалось загрузить ролик. <a href="https://kvartiry-peterburg.ru/combo/" target="_blank" rel="noopener">Открыть видео на действующем сайте ↗</a></p>
-</div>
-<div class="formats">
-<a class="format" data-format="combo" href="#builder"><span class="num">ВЫБИРАЕТЕ САМИ</span><b>Комбо-тариф</b><span class="format-desc">Оплачиваете только те услуги, которые нужны вам.</span></a>
-<a class="format" data-format="exclusive" href="#builder"><span class="num">ДЕЛЕГИРУЕТЕ АГЕНТСТВУ</span><b>Эксклюзив</b><span class="format-desc">Поручаете агентству комплексное сопровождение по договору.</span></a>
-</div>
-</div></div></section>
-<div class="wrap consultation-wrap">
-<section id="consultation" class="footer-consult" aria-labelledby="consult-title">
-      <div class="consult-copy"><h2 id="consult-title">Нужна индивидуальная <span class="title-accent">консультация</span>?</h2>
-        <p>Обсудите свою сделку с экспертом агентства.</p>
-        <button class="button primary" type="button" data-callback>Получить консультацию</button>
-      </div>
-      <img class="consult-photo" src="assets/agency.jpg" alt="" loading="lazy" width="1536" height="1024">
-    </section>
-</div>
-<section class="section" id="builder"><div class="wrap">
-<div class="section-header">
-<h2>Соберите свой комбо-тариф</h2>
-<p>Выбирайте услуги в любом порядке. Стоимость обновляется сразу.</p>
-<span class="context">Предварительный расчёт · демонстрационные цены</span>
-</div>
-<div class="layout">
-<div>
-<div class="panel">
-<span class="label">Ваша задача</span><div id="roles" class="segment">
-<button data-role="sell" aria-pressed="true">Продать</button><button data-role="buy" aria-pressed="false">Купить</button><button data-role="both" aria-pressed="false">Продать и купить</button>
-</div>
-<div class="budgets one" id="budgets">
-<label class="budget" id="budget-sell"><span class="label">Стоимость продажи, ₽</span><input id="sell" inputmode="numeric" maxlength="19" aria-label="Стоимость продажи" placeholder="Например, 12 000 000"></label><label class="budget" id="budget-buy" hidden><span class="label">Стоимость покупки, ₽</span><input id="buy" inputmode="numeric" maxlength="19" aria-label="Стоимость покупки" placeholder="Например, 12 000 000"></label>
-</div>
-<div id="sides" class="segment side-tabs" hidden>
-<button data-side="sell" aria-pressed="true">Продажа<small id="side-sell"></small></button><button data-side="buy" aria-pressed="false">Покупка<small id="side-buy"></small></button>
-</div>
-<div class="plan-block">
-<span class="label" id="plan-label">Формат сопровождения</span><div id="plans" class="segment plan">
-<button data-plan="combo" aria-pressed="true">Комбо-тариф</button><button data-plan="exclusive" aria-pressed="false">Эксклюзив</button>
-</div>
-<p class="plan-note" id="plan-note">Выберите одну или несколько услуг.</p>
-</div>
-</div>
-<a class="review-link" href="services.html">Посмотреть все страницы услуг →</a><div id="groups"></div>
-<div id="recommend" hidden></div>
-<div id="exclusive-info" class="exclusive-info" hidden>
-<h3>Эксклюзивное сопровождение</h3>
-<p>Передайте организацию сделки агентству. Вместо отдельных модулей — комплексное сопровождение по согласованному договору.</p>
-<div class="exclusive-amount" id="exclusive-side-amount">—</div>
-<p id="exclusive-side-rate"></p>
-<div class="format-difference">
-<b>Меньше самостоятельной работы</b><p>Вместо отдельных задач — согласованный комплекс работ по договору. Не нужно выбирать каждый модуль.</p>
-</div>
-<p style="margin-top:12px">Точный состав работ согласуется с агентством. Ваш выбор комбо сохранён для сравнения.</p>
-<button class="btn" id="back-combo">Вернуться к выбору услуг</button>
-</div>
-<p class="hint">Полный состав работ и видео доступны по ссылке в карточке услуги. Возможные пересечения модулей проверяет специалист перед договором.</p>
-</div>
-<aside class="panel summary-panel" id="summary"><div class="summary-heading"><h3>Ваше сопровождение</h3>
-<div class="total-label" id="total-label">Выбранный формат</div>
-<div class="amount" id="total" aria-live="polite">0 ₽</div>
-<p class="empty" id="summary-note">Выберите необходимые услуги.</p></div>
-<div class="compare">
-<div>
-<small>Комбо-тариф</small><strong id="combo-total">0 ₽</strong>
-</div>
-<div>
-<small>Эксклюзив</small><strong id="exclusive-total">—</strong>
-</div>
-</div>
-<p class="disclaimer">Это разные объёмы сопровождения, а не сравнение одинаковых услуг.</p>
-<div class="splitline"></div>
-<div class="lines" id="lines"></div>
-<button class="btn primary" id="request">Посмотреть мой расчёт</button><div class="tools">
-<button class="btn" id="download">Сохранить PDF</button><button class="btn" id="copy">Поделиться</button><button class="btn" id="reset">Сбросить</button>
-</div>
-<div class="status" id="status" role="status"></div>
-<p class="disclaimer">Расчёт предварительный. Внешние расходы, условия и состав работ уточняются до заключения договора.</p></aside>
-</div>
-</div></section>
-<section class="faq" id="faq"><div class="wrap">
-<h2>Что важно знать</h2>
-<div class="faq-grid">
-<div class="faq-column">
-<article class="faq-item"><h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-answer-1">Можно заказать только одну услугу?</button></h3><div class="faq-answer" id="faq-answer-1" inert><div><p>Да, комбо позволяет выбрать нужный модуль, не покупая комплексное сопровождение.</p></div></div></article>
-<article class="faq-item"><h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-answer-2">Можно сочетать форматы при продаже и покупке?</button></h3><div class="faq-answer" id="faq-answer-2" inert><div><p>Для покупки и продажи можно выбрать разные форматы. Специалист подтвердит состав работ и условия перед договором.</p></div></div></article>
-</div>
-<div class="faq-column">
-<article class="faq-item"><h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-answer-3">Чем отличается экспресс-проверка от экспертизы?</button></h3><div class="faq-answer" id="faq-answer-3" inert><div><p>Экспресс-проверка ограничена предоставленными документами. Юридическая экспертиза предусматривает более развёрнутый анализ и письменное заключение.</p>
-<p><a href="services.html?side=buy&amp;service=ekspress-proverka-obekta">Экспресс-проверка →</a> · <a href="services.html?side=buy&amp;service=yuridicheskaya-ekspertiza1">Юридическая экспертиза →</a></p></div></div></article>
-<article class="faq-item"><h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-answer-4">Как заключить договор?</button></h3><div class="faq-answer" id="faq-answer-4" inert><div><p>Сформируйте расчёт и обсудите перечень услуг со специалистом агентства.</p></div></div></article>
-</div>
-</div>
-</div></section><section class="section trust" id="experts"><div class="wrap trust-grid">
-<div>
-<div class="eyebrow">Ваши эксперты по недвижимости</div>
-<h2>Профессиональная помощь на нужном этапе</h2>
-<p>Работаем в Санкт-Петербурге и Ленинградской области с 2013 года. Познакомьтесь с нашей командой и отзывами клиентов.</p>
-<div class="actions">
-<a class="btn" href="https://kvartiry-peterburg.ru/komanda/" target="_blank" rel="noopener">Наша команда ↗</a><a class="btn" href="https://kvartiry-peterburg.ru/#about_work" target="_blank" rel="noopener">Отзывы клиентов ↗</a>
-</div>
-</div>
-<div class="trust-points"><div class="team-strip" id="combo-team"></div><div class="trust-notes"><div>
-<b>Понятный состав работ</b><p>Согласуем перечень услуг и условия до заключения договора.</p>
-</div><div><b>Выбор за вами</b><p>От отдельного модуля до комплексного сопровождения.</p></div></div>
-</div>
-</div></section><section class="section apply" id="apply"><div class="wrap apply-grid">
-<div class="apply-intro">
-<div class="eyebrow">Обсудим вашу сделку</div>
-<h2>Оставить заявку</h2>
-<p>Не знаете, какие услуги выбрать? Расскажите о своей ситуации — специалист поможет определить необходимый объём сопровождения.</p>
-<p class="hint">Можно обратиться без предварительного расчёта.</p>
-</div>
-<form id="general-form" class="lead-form panel">
-<h3>Контактные данные</h3>
-<label>Ваше имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться?" required></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label><fieldset class="task-choices"><legend>Ваша задача</legend><div class="task-options">
-<label><input type="radio" name="task" value="Продать" checked><span>Продать</span></label>
-<label><input type="radio" name="task" value="Купить"><span>Купить</span></label>
-<label><input type="radio" name="task" value="Продать и купить"><span>Продать и купить</span></label>
-<label><input type="radio" name="task" value="Нужна консультация"><span>Нужна консультация</span></label>
-</div></fieldset><label>Комментарий (необязательно)<textarea name="comment" rows="3" placeholder="Расскажите о вашей ситуации"></textarea></label><p class="form-note">После нажатия откроется письмо в агентство. Проверьте данные и отправьте его из почтового приложения.</p>
-<button class="btn primary" type="submit">Открыть письмо в агентство</button><div class="form-status" role="status"></div>
-</form>
-</div></section></main><footer id="footer" class="agency-footer"><div class="wrap">
-    
-    <div class="footer-columns">
-      <div class="footer-brand"><a href="https://kvartiry-peterburg.ru/"><img width="270" height="97" src="assets/agency-footer-logo.svg" alt="Квартиры Санкт-Петербурга"></a></div>
-      <nav aria-label="О компании">
-        <h3><span>Компания</span><button class="footer-toggle" type="button" aria-controls="footer-company" aria-expanded="true">Компания</button></h3>
-        <div class="footer-items" id="footer-company"><a href="https://kvartiry-peterburg.ru/">О компании</a><a href="#experts">Наша команда</a><a href="https://kvartiry-peterburg.ru/novosti/">Новости</a><a href="https://kvartiry-peterburg.ru/page-is-under-development/">Вакансии</a><a href="https://kvartiry-peterburg.ru/vopros_otvet/">Вопрос-ответ</a></div>
+    </header>
+    <div class="wrap crumb-wrap">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol>
+          <li>
+            <a href="https://kvartiry-peterburg.ru/"
+              ><svg
+                aria-hidden="true"
+                focusable="false"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m3 10 9-7 9 7M5.5 9v11h5v-6h3v6h5V9" /></svg
+              >Главная</a
+            >
+          </li>
+          <li aria-current="page">Комбо-тариф</li>
+        </ol>
       </nav>
-      <nav aria-label="Услуги по покупке и продаже">
-        <h3><span>Покупка и продажа</span><button class="footer-toggle" type="button" aria-controls="footer-services" aria-expanded="true">Покупка и продажа</button></h3>
-        <div class="footer-items" id="footer-services"><a href="https://kvartiry-peterburg.ru/page-is-under-development/">Купить новостройку</a><a href="https://kvartiry-peterburg.ru/uslugi/pokupka/">Купить жилое или коммерческое помещение</a><a href="https://kvartiry-peterburg.ru/uslugi/prodazha/">Продажа жилой и коммерческой недвижимости</a><a href="https://kvartiry-peterburg.ru/uslugi/prodazha-srochnyj-vykup/">Продажа / срочный выкуп</a><a href="https://kvartiry-peterburg.ru/uslugi/soprovozhdenie/">Юридическое сопровождение</a><a href="services.html?side=buy&amp;service=odobrenie-ipoteki">Ипотека</a></div>
-      </nav>
-      <nav aria-label="Аренда и другие услуги">
-        <h3><span>Аренда</span><button class="footer-toggle" type="button" aria-controls="footer-rent" aria-expanded="true">Аренда</button></h3>
-        <div class="footer-items" id="footer-rent"><a href="https://kvartiry-peterburg.ru/uslugi/arenda-sdat/">Сдать</a><a href="https://kvartiry-peterburg.ru/uslugi/arenda-snyat/">Снять</a><a href="https://kvartiry-peterburg.ru/uslugi/sdat-vyshe-rynka/">Сдать выше рынка</a><a href="https://kvartiry-peterburg.ru/page-is-under-development/">Служба приема гостей</a><a href="https://kvartiry-peterburg.ru/domarest/">Домашний арест</a></div>
-      </nav>
-      <div class="footer-contacts">
-        <h3><span>Контакты</span><button class="footer-toggle" type="button" aria-controls="footer-contacts" aria-expanded="true">Контакты</button></h3>
-        <div class="footer-items" id="footer-contacts"><address>Санкт-Петербург<br>Торфяная дорога, 7<br>БЦ «Гулливер», офис 401</address><a href="mailto:info@kvartiry-peterburg.ru">info@kvartiry-peterburg.ru</a><a href="tel:+78122004600">8 (812) 200-46-00</a><div class="social-links"><a href="https://vk.com/tel2004600?from=groups"><img src="assets/vk.svg" alt="ВКонтакте"></a><a href="https://dzen.ru/2004600?share_to=link"><img src="assets/dzen.svg" alt="Дзен"></a></div></div>
+    </div>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="eyebrow">Конструктор тарифа</div>
+              <h1>Не переплачивать —<br /><span>и при этом не рисковать.</span></h1>
+              <p>Выберите только нужные услуги риелтора или доверьте агентству сопровождение всей сделки.</p>
+              <ul class="hero-benefits">
+                <li>Вы сами выбираете услуги</li>
+                <li>Знаете стоимость до заключения договора</li>
+                <li>Сравниваете с полным сопровождением</li>
+              </ul>
+              <div class="actions">
+                <a class="btn primary" href="#builder">Рассчитать и сравнить стоимость</a>
+              </div>
+            </div>
+            <div class="hero-video">
+              <div class="video-frame" id="video-frame">
+                <video
+                  id="tariff-video"
+                  playsinline
+                  controls
+                  preload="none"
+                  hidden
+                  src="assets/tariff-guide.mp4"
+                ></video
+                ><button class="video-cover" id="play-guide" aria-label="Смотреть видео о комбо-тарифе">
+                  <span class="video-kicker">ВИДЕО О ТАРИФЕ</span><span class="play-circle">▶</span
+                  ><span class="video-title">Как работает комбо-тариф</span
+                  ><span class="video-sub">Как выбрать свой формат сопровождения</span>
+                </button>
+              </div>
+              <div class="video-caption">
+                <span>Посмотрите, как устроен комбо-тариф</span
+                ><a href="https://kvartiry-peterburg.ru/combo/" target="_blank" rel="noopener">Оригинал ↗</a>
+              </div>
+              <p id="video-error" hidden>
+                Не удалось загрузить ролик.
+                <a href="https://kvartiry-peterburg.ru/combo/" target="_blank" rel="noopener"
+                  >Открыть видео на действующем сайте ↗</a
+                >
+              </p>
+            </div>
+            <div class="formats">
+              <div class="format">
+                <span class="num">ВЫБИРАЕТЕ САМИ</span><b>Комбо-тариф</b>
+                <p>Оплачиваете только те услуги, которые нужны вам.</p>
+              </div>
+              <div class="format">
+                <span class="num">ДЕЛЕГИРУЕТЕ АГЕНТСТВУ</span><b>Эксклюзив</b>
+                <p>Поручаете агентству комплексное сопровождение по договору.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="builder">
+        <div class="wrap">
+          <div class="section-header">
+            <h2>Соберите свой комбо-тариф</h2>
+            <p>Выбирайте услуги в любом порядке. Стоимость обновляется сразу.</p>
+            <span class="context">Предварительный расчёт · демонстрационные цены</span>
+          </div>
+          <div class="layout">
+            <div>
+              <div class="panel">
+                <span class="label">Ваша задача</span>
+                <div id="roles" class="segment">
+                  <button data-role="sell" aria-pressed="true">Продать</button
+                  ><button data-role="buy" aria-pressed="false">Купить</button
+                  ><button data-role="both" aria-pressed="false">Продать и купить</button>
+                </div>
+                <div class="budgets one" id="budgets">
+                  <label class="budget" id="budget-sell"
+                    ><span class="label">Стоимость продажи, ₽</span
+                    ><input
+                      id="sell"
+                      inputmode="numeric"
+                      value="12 000 000"
+                      maxlength="19"
+                      aria-label="Стоимость продажи" /></label
+                  ><label class="budget" id="budget-buy" hidden
+                    ><span class="label">Стоимость покупки, ₽</span
+                    ><input
+                      id="buy"
+                      inputmode="numeric"
+                      value="15 000 000"
+                      maxlength="19"
+                      aria-label="Стоимость покупки"
+                  /></label>
+                </div>
+                <div id="sides" class="segment side-tabs" hidden>
+                  <button data-side="sell" aria-pressed="true">Продажа<small id="side-sell"></small></button
+                  ><button data-side="buy" aria-pressed="false">Покупка<small id="side-buy"></small></button>
+                </div>
+                <div class="plan-block">
+                  <span class="label" id="plan-label">Формат сопровождения</span>
+                  <div id="plans" class="segment plan">
+                    <button data-plan="combo" aria-pressed="true">Комбо-тариф</button
+                    ><button data-plan="exclusive" aria-pressed="false">Эксклюзив</button>
+                  </div>
+                  <p class="plan-note" id="plan-note">Выберите одну или несколько услуг.</p>
+                </div>
+              </div>
+              <a class="review-link" href="services.html">Посмотреть все страницы услуг →</a>
+              <div id="groups"></div>
+              <div id="recommend" hidden></div>
+              <div id="exclusive-info" class="exclusive-info" hidden>
+                <h3>Эксклюзивное сопровождение</h3>
+                <p>
+                  Передайте организацию сделки агентству. Вместо отдельных модулей — комплексное сопровождение
+                  по согласованному договору.
+                </p>
+                <div class="exclusive-amount" id="exclusive-side-amount">—</div>
+                <p id="exclusive-side-rate"></p>
+                <div class="format-difference">
+                  <b>Меньше самостоятельной работы</b>
+                  <p>
+                    Вместо отдельных задач — согласованный комплекс работ по договору. Не нужно выбирать
+                    каждый модуль.
+                  </p>
+                </div>
+                <p style="margin-top: 12px">
+                  Точный состав работ согласуется с агентством. Ваш выбор комбо сохранён для сравнения.
+                </p>
+                <button class="btn" type="button" id="back-combo">Вернуться к выбору услуг</button>
+              </div>
+              <p class="hint">
+                Полный состав работ и видео доступны по ссылке в карточке услуги. Возможные пересечения
+                модулей проверяет специалист перед договором.
+              </p>
+            </div>
+            <aside class="panel summary-panel" id="summary">
+              <h3>Ваше сопровождение</h3>
+              <div class="total-label" id="total-label">Выбранный формат</div>
+              <div class="amount" id="total" aria-live="polite">0 ₽</div>
+              <p class="empty" id="summary-note">Выберите необходимые услуги.</p>
+              <div class="splitline"></div>
+              <div class="compare">
+                <div><small>Комбо-тариф</small><strong id="combo-total">0 ₽</strong></div>
+                <div><small>Эксклюзив</small><strong id="exclusive-total">—</strong></div>
+              </div>
+              <p class="disclaimer">Это разные объёмы сопровождения, а не сравнение одинаковых услуг.</p>
+              <div class="splitline"></div>
+              <div class="lines" id="lines"></div>
+              <button class="btn primary" id="request">Посмотреть мой расчёт</button>
+              <div class="tools">
+                <button class="btn" id="download">Сохранить PDF</button
+                ><button class="btn" id="copy">Поделиться</button
+                ><button class="btn" id="reset">Сбросить</button>
+              </div>
+              <div class="status" id="status" role="status"></div>
+              <p class="disclaimer">
+                Расчёт предварительный. Внешние расходы, условия и состав работ уточняются до заключения
+                договора.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="faq" id="faq">
+        <div class="wrap">
+          <h2>Что важно знать</h2>
+          <div class="faq-grid">
+            <details>
+              <summary>Можно заказать только одну услугу?</summary>
+              <p>Да, комбо позволяет выбрать нужный модуль, не покупая комплексное сопровождение.</p>
+            </details>
+            <details>
+              <summary>Можно сочетать форматы при продаже и покупке?</summary>
+              <p>
+                Для продажи и покупки можно выбрать разные форматы. Действующие условия сочетания необходимо
+                подтвердить в агентстве.
+              </p>
+            </details>
+            <details>
+              <summary>Чем отличается экспресс-проверка от экспертизы?</summary>
+              <p>
+                Экспресс-проверка ограничена предоставленными документами. Юридическая экспертиза
+                предусматривает более развёрнутый анализ и письменное заключение.
+              </p>
+              <p>
+                <a href="services.html?side=buy&amp;service=ekspress-proverka-obekta">Экспресс-проверка →</a>
+                ·
+                <a href="services.html?side=buy&amp;service=yuridicheskaya-ekspertiza1"
+                  >Юридическая экспертиза →</a
+                >
+              </p>
+            </details>
+            <details>
+              <summary>Как заключить договор?</summary>
+              <p>
+                Сформируйте расчёт и обсудите перечень услуг со специалистом агентства. Отправить расчёт можно
+                по электронной почте.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="section trust" id="experts">
+        <div class="wrap trust-grid">
+          <div>
+            <div class="eyebrow">Ваши эксперты по недвижимости</div>
+            <h2>Профессиональная помощь на нужном этапе</h2>
+            <p>
+              Работаем в Санкт-Петербурге и Ленинградской области с 2013 года. Познакомьтесь с нашей командой
+              и отзывами клиентов.
+            </p>
+            <div class="actions">
+              <a class="btn" href="https://kvartiry-peterburg.ru/komanda/" target="_blank" rel="noopener"
+                >Наша команда ↗</a
+              ><a class="btn" href="https://kvartiry-peterburg.ru/#about_work" target="_blank" rel="noopener">Отзывы клиентов ↗</a>
+            </div>
+          </div>
+          <div class="trust-points">
+            <b>Понятный состав работ</b>
+            <p>Согласуем перечень услуг и условия до заключения договора.</p>
+            <b>Выбор за вами</b>
+            <p>От отдельного модуля до комплексного сопровождения.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section apply" id="apply">
+        <div class="wrap apply-grid">
+          <div>
+            <div class="eyebrow">Обсудим вашу сделку</div>
+            <h2>Оставить заявку</h2>
+            <p>
+              Не знаете, какие услуги выбрать? Расскажите о своей ситуации — специалист поможет определить
+              необходимый объём сопровождения.
+            </p>
+            <p class="hint">Можно обратиться без предварительного расчёта.</p>
+          </div>
+          <form id="general-form" class="lead-form panel">
+            <label
+              >Ваше имя<input
+                name="name"
+                autocomplete="name"
+                placeholder="Как к вам обращаться?"
+                required /></label
+            ><label
+              >Телефон<input
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="+7 (___) ___-__-__"
+                required /></label
+            ><label
+              >Ваша задача<select name="task">
+                <option>Продать</option>
+                <option>Купить</option>
+                <option>Продать и купить</option>
+                <option>Нужна консультация</option>
+              </select></label
+            ><label
+              >Комментарий (необязательно)<textarea
+                name="comment"
+                rows="3"
+                placeholder="Расскажите о вашей ситуации"
+              ></textarea>
+            </label>
+            <p class="form-note">
+              После нажатия откроется письмо в агентство. Проверьте данные и отправьте его из почтового
+              приложения.
+            </p>
+            <button class="btn primary" type="submit">Оставить заявку</button>
+            <div class="form-status" role="status"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer id="footer" class="agency-footer">
+      <div class="wrap">
+        <div class="footer-columns">
+          <div class="footer-brand">
+            <a href="https://kvartiry-peterburg.ru/"
+              ><img
+                width="270"
+                height="97"
+                src="assets/agency-footer-logo.svg"
+                alt="Квартиры Санкт-Петербурга"
+            /></a>
+          </div>
+          <nav aria-label="О компании">
+            <h3>
+              <span>Компания</span
+              ><button
+                class="footer-toggle"
+                type="button"
+                aria-controls="footer-company"
+                aria-expanded="true"
+              >
+                Компания
+              </button>
+            </h3>
+            <div class="footer-items" id="footer-company">
+              <a href="https://kvartiry-peterburg.ru/">О компании</a><a href="#experts">Наша команда</a
+              ><a href="https://kvartiry-peterburg.ru/novosti/">Новости</a
+              ><a href="https://kvartiry-peterburg.ru/page-is-under-development/">Вакансии</a
+              ><a href="https://kvartiry-peterburg.ru/vopros_otvet/">Вопрос-ответ</a>
+            </div>
+          </nav>
+          <nav aria-label="Услуги по покупке и продаже">
+            <h3>
+              <span>Покупка и продажа</span
+              ><button
+                class="footer-toggle"
+                type="button"
+                aria-controls="footer-services"
+                aria-expanded="true"
+              >
+                Покупка и продажа
+              </button>
+            </h3>
+            <div class="footer-items" id="footer-services">
+              <a href="https://kvartiry-peterburg.ru/page-is-under-development/">Купить новостройку</a
+              ><a href="https://kvartiry-peterburg.ru/uslugi/pokupka/"
+                >Купить жилое или коммерческое помещение</a
+              ><a href="https://kvartiry-peterburg.ru/uslugi/prodazha/"
+                >Продажа жилой и коммерческой недвижимости</a
+              ><a href="https://kvartiry-peterburg.ru/uslugi/prodazha-srochnyj-vykup/"
+                >Продажа / срочный выкуп</a
+              ><a href="https://kvartiry-peterburg.ru/uslugi/soprovozhdenie/">Юридическое сопровождение</a
+              ><a href="services.html?side=buy&amp;service=odobrenie-ipoteki">Ипотека</a>
+            </div>
+          </nav>
+          <nav aria-label="Аренда и другие услуги">
+            <h3>
+              <span>Аренда</span
+              ><button class="footer-toggle" type="button" aria-controls="footer-rent" aria-expanded="true">
+                Аренда
+              </button>
+            </h3>
+            <div class="footer-items" id="footer-rent">
+              <a href="https://kvartiry-peterburg.ru/uslugi/arenda-sdat/">Сдать</a
+              ><a href="https://kvartiry-peterburg.ru/uslugi/arenda-snyat/">Снять</a
+              ><a href="https://kvartiry-peterburg.ru/uslugi/sdat-vyshe-rynka/">Сдать выше рынка</a
+              ><a href="https://kvartiry-peterburg.ru/page-is-under-development/">Служба приема гостей</a
+              ><a href="https://kvartiry-peterburg.ru/domarest/">Домашний арест</a>
+            </div>
+          </nav>
+          <div class="footer-contacts">
+            <h3>
+              <span>Контакты</span
+              ><button
+                class="footer-toggle"
+                type="button"
+                aria-controls="footer-contacts"
+                aria-expanded="true"
+              >
+                Контакты
+              </button>
+            </h3>
+            <div class="footer-items" id="footer-contacts">
+              <address>Санкт-Петербург<br />Торфяная дорога, 7<br />БЦ «Гулливер», офис 401</address>
+              <a href="mailto:info@kvartiry-peterburg.ru">info@kvartiry-peterburg.ru</a
+              ><a href="tel:+78122004600">8 (812) 200-46-00</a>
+              <div class="social-links">
+                <a href="https://vk.com/tel2004600?from=groups"><img src="assets/vk.svg" alt="ВКонтакте" /></a
+                ><a href="https://dzen.ru/2004600?share_to=link"><img src="assets/dzen.svg" alt="Дзен" /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="review-strip" aria-labelledby="review-heading">
+          <div>
+            <h3 id="review-heading">Отзывы об агентстве</h3>
+            <button type="button" id="load-ratings" class="text-link">Показать рейтинги</button>
+          </div>
+          <div id="rating-widgets">
+            <div class="rating-slot">
+              <a href="https://yandex.ru/maps/org/18193975362/reviews/">Яндекс Карты</a
+              ><iframe
+                hidden
+                data-src="https://yandex.ru/sprav/widget/rating-badge/18193975362"
+                width="150"
+                height="50"
+                title="Рейтинг на Яндекс Картах"
+              ></iframe>
+            </div>
+            <div class="rating-slot">
+              <a href="https://realty.firmika.ru/firms.php?i=184139"
+                ><img src="assets/firmika.jpg" width="144" alt="Отзывы на Firmika" loading="lazy"
+              /></a>
+            </div>
+            <div class="rating-slot">
+              <a href="https://kvartiry-sankt-peterburga-1.blizko.ru/">Blizko</a
+              ><iframe
+                hidden
+                data-src="https://kvartiry-sankt-peterburga-1.blizko.ru/widget/reviews/small?width=190&amp;height=40"
+                width="190"
+                height="40"
+                title="Отзывы на Blizko"
+              ></iframe>
+            </div>
+          </div>
+        </section>
+        <div class="footer-legal">
+          <span>© 2025, Квартиры Санкт-Петербурга</span>
+          <p>
+            Информация на сайте носит справочный характер и не является публичной офертой в соответствии со
+            статьёй 437 ГК РФ.
+          </p>
+          <a href="https://kvartiry-peterburg.ru/privacy-policy/">Политика конфиденциальности</a>
+          <a class="btn secondary back-to-top" href="#top"
+            ><span aria-hidden="true">↑</span> Вернуться в начало</a
+          >
+        </div>
+      </div>
+    </footer>
+    <div class="mobile-dock dock-hidden">
+      <div class="dock-total">
+        <small><span id="dock-count">Выбрано 0 услуг</span></small
+        ><strong id="dock-total">0 ₽</strong>
+      </div>
+      <button class="btn primary" id="dock-open">Мой тариф ↑</button>
+    </div>
+
+    <div class="call-widget">
+      <button
+        type="button"
+        class="call-toggle"
+        aria-label="Способы звонка"
+        aria-expanded="false"
+        aria-controls="call-options"
+      >
+        <img src="assets/phone.svg" alt="" />
+      </button>
+      <div id="call-options" hidden>
+        <a href="tel:+78122004600"><strong>Позвонить по телефону</strong><small>8 (812) 200-46-00</small></a>
+        <a href="https://wa.me/79110829931" target="_blank" rel="noopener"
+          ><strong>Позвонить в WhatsApp</strong><small>Откройте чат и нажмите значок звонка</small></a
+        >
       </div>
     </div>
-    <section class="review-strip" aria-labelledby="review-heading">
-      <div><h3 id="review-heading">Отзывы об агентстве</h3><button type="button" id="load-ratings" class="text-link">Показать рейтинги</button></div>
-      <div id="rating-widgets">
-        <div class="rating-slot"><a href="https://yandex.ru/maps/org/18193975362/reviews/">Яндекс Карты</a><iframe hidden data-src="https://yandex.ru/sprav/widget/rating-badge/18193975362" width="150" height="50" title="Рейтинг на Яндекс Картах"></iframe></div>
-        <div class="rating-slot"><a href="https://realty.firmika.ru/firms.php?i=184139"><img src="assets/firmika.jpg" width="144" alt="Отзывы на Firmika" loading="lazy"></a></div>
-        <div class="rating-slot"><a href="https://kvartiry-sankt-peterburga-1.blizko.ru/">Blizko</a><iframe hidden data-src="https://kvartiry-sankt-peterburga-1.blizko.ru/widget/reviews/small?width=190&amp;height=40" width="190" height="40" title="Отзывы на Blizko"></iframe></div>
+
+    <dialog class="result-dialog" aria-labelledby="estimate-title" id="request-dialog">
+      <button class="close" id="close" aria-label="Закрыть">×</button>
+      <div class="eyebrow">Квартиры Санкт-Петербурга</div>
+      <h3 id="estimate-title">Ваш персональный расчёт</h3>
+      <p>Выбранные услуги и стоимость сопровождения.</p>
+      <div class="result-amount" id="result-amount">—</div>
+      <div class="result-scroll">
+        <div id="result-lines" class="result-lines"></div>
+        <div class="compare result-compare">
+          <div><small>Комбо · выбранные услуги</small><strong id="result-combo">—</strong></div>
+          <div><small>Эксклюзив</small><strong id="result-ex">—</strong></div>
+        </div>
+        <p class="disclaimer">Разный объём сопровождения. Расчёт предварительный, не оферта.</p>
       </div>
-    </section>
-    <div class="footer-legal">
-      <span>© 2025, Квартиры Санкт-Петербурга</span>
-      <p>Информация на сайте носит справочный характер и не является публичной офертой в соответствии со статьёй 437 ГК РФ.</p>
-      <a href="https://kvartiry-peterburg.ru/privacy-policy/">Политика конфиденциальности</a>
-      <a class="button secondary back-to-top" href="#top"><span aria-hidden="true">↑</span> Вернуться в начало</a>
-    </div>
-  </div></footer><div class="mobile-dock dock-hidden">
-<div class="dock-total">
-<small><span id="dock-count">Выбрано 0 услуг</span></small><strong id="dock-total">0 ₽</strong>
-</div>
-<button class="btn primary" id="dock-open">Мой тариф ↑</button>
-</div>
-<div class="call-widget">
-    <button type="button" class="call-toggle" aria-label="Способы звонка" aria-expanded="false" aria-controls="call-options"><img src="assets/phone.svg" alt=""></button>
-    <div id="call-options" hidden>
-      <a href="tel:+78122004600"><strong>Позвонить по телефону</strong><small>8 (812) 200-46-00</small></a>
-      <a href="https://wa.me/79110829931" target="_blank" rel="noopener"><strong>Позвонить в WhatsApp</strong><small>Откройте чат и нажмите значок звонка</small></a>
-    </div>
-  </div>
-<dialog class="result-dialog" id="request-dialog"><button class="close" id="close" aria-label="Закрыть">×</button><div class="eyebrow">Квартиры Санкт-Петербурга</div>
-<h3>Ваш персональный расчёт</h3>
-<p>Выбранные услуги и стоимость сопровождения.</p>
-<div class="result-amount" id="result-amount">—</div>
-<div class="result-scroll">
-<div id="result-lines" class="result-lines"></div>
-<div class="compare result-compare">
-<div>
-<small>Комбо · выбранные услуги</small><strong id="result-combo">—</strong>
-</div>
-<div>
-<small>Эксклюзив</small><strong id="result-ex">—</strong>
-</div>
-</div>
-<p class="disclaimer">Разный объём сопровождения. Расчёт предварительный, не оферта.</p>
-<pre id="request-text" hidden></pre>
-</div>
-<div class="result-actions">
-<button class="btn primary" id="send-estimate">Отправить заявку с расчётом</button><div class="tools">
-<button class="btn" id="dialog-download">Сохранить PDF</button><button class="btn" id="dialog-share">Поделиться</button>
-</div>
-<button class="btn" id="edit-estimate">Продолжить выбор услуг</button>
-</div></dialog>
-<dialog id="lead-dialog" class="result-dialog"><button class="close" id="lead-close" aria-label="Закрыть">×</button><div class="eyebrow">Заявка с расчётом</div>
-<h3>Отправить заявку в агентство</h3>
-<div class="lead-estimate">
-<span>Выбранное сопровождение</span><strong id="lead-total">—</strong><small id="lead-count"></small>
-</div>
-<form id="estimate-form" class="lead-form">
-<label>Ваше имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться?" required></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label><label>Комментарий (необязательно)<textarea name="comment" rows="3" placeholder="Дополнительные пожелания"></textarea></label><p class="form-note">После нажатия откроется письмо в агентство. Проверьте данные и отправьте его из почтового приложения.</p>
-<button class="btn primary" type="submit">Открыть письмо в агентство</button><div class="form-status" role="status"></div>
-</form>
-<button class="btn" id="lead-back">Вернуться к расчёту</button></dialog>
-<dialog id="callback" aria-label="Обратный звонок"><h3>Обратный звонок</h3><button type="button" class="button secondary close-dialog">Закрыть</button></dialog>
-<dialog id="favorites" aria-labelledby="favorites-title"><h3 id="favorites-title">Избранные эксперты</h3><div id="favorite-list"></div><button type="button" class="button secondary close-dialog">Закрыть</button></dialog>
-<dialog id="site-search" aria-labelledby="search-title"><h3 id="search-title">Поиск по сайту агентства</h3><form action="https://kvartiry-peterburg.ru/" method="get"><label>Что найти?<input type="search" name="s" required placeholder="Например, срочный выкуп"></label><button class="button primary" type="submit">Найти</button></form><button class="button secondary close-dialog" type="button">Закрыть</button></dialog>
-<dialog id="expert-dialog" aria-labelledby="expert-name"><h3 id="expert-name"></h3><p id="expert-role"></p><div class="dialog-actions"><a class="button primary" id="choose-expert" href="#apply">Записаться на консультацию</a><button type="button" class="button secondary" id="favorite-expert" aria-pressed="false">В избранное</button><button type="button" class="button secondary" id="expert-close">Закрыть</button></div></dialog>
-</body>
+      <div class="result-actions">
+        <button class="btn primary" id="send-estimate">Отправить заявку с расчётом</button>
+        <div class="tools">
+          <button class="btn" id="dialog-download">Сохранить PDF</button
+          ><button class="btn" id="dialog-share">Поделиться</button>
+        </div>
+        <span id="share-status" class="form-status" role="status"></span
+        ><button class="btn" id="edit-estimate">Продолжить выбор услуг</button>
+      </div>
+    </dialog>
+
+    <dialog aria-labelledby="lead-title" id="lead-dialog" class="result-dialog">
+      <button class="close" id="lead-close" aria-label="Закрыть">×</button>
+      <div class="eyebrow">Заявка с расчётом</div>
+      <h3 id="lead-title">Отправить заявку в агентство</h3>
+      <div class="lead-estimate">
+        <span>Выбранное сопровождение</span><strong id="lead-total">—</strong><small id="lead-count"></small>
+      </div>
+      <form id="estimate-form" class="lead-form">
+        <label
+          >Ваше имя<input
+            name="name"
+            autocomplete="name"
+            placeholder="Как к вам обращаться?"
+            required /></label
+        ><label
+          >Телефон<input
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="+7 (___) ___-__-__"
+            required /></label
+        ><label
+          >Комментарий (необязательно)<textarea
+            name="comment"
+            rows="3"
+            placeholder="Дополнительные пожелания"
+          ></textarea>
+        </label>
+        <p class="form-note">
+          После нажатия откроется письмо в агентство. Проверьте данные и отправьте его из почтового
+          приложения.
+        </p>
+        <button class="btn primary" type="submit">Открыть письмо с расчётом</button>
+        <div class="form-status" role="status"></div>
+      </form>
+      <button class="btn" id="lead-back">Вернуться к расчёту</button>
+    </dialog>
+    <dialog id="callback" aria-label="Обратный звонок">
+      <h3>Обратный звонок</h3>
+      <button type="button" class="btn secondary close-dialog">Закрыть</button>
+    </dialog>
+    <dialog id="favorites" aria-labelledby="favorites-title">
+      <h3 id="favorites-title">Избранные эксперты</h3>
+      <div id="favorite-list"></div>
+      <details class="favorite-choices">
+        <summary>Выбрать эксперта</summary>
+        <div id="combo-team"></div>
+      </details>
+      <button type="button" class="btn secondary close-dialog">Закрыть</button>
+    </dialog>
+    <dialog id="site-search" aria-labelledby="search-title">
+      <h3 id="search-title">Поиск по сайту агентства</h3>
+      <form action="https://kvartiry-peterburg.ru/" method="get">
+        <label
+          >Что найти?<input type="search" name="s" required placeholder="Например, срочный выкуп" /></label
+        ><button class="btn primary" type="submit">Найти</button>
+      </form>
+      <button class="btn secondary close-dialog" type="button">Закрыть</button>
+    </dialog>
+    <dialog id="expert-dialog" aria-labelledby="expert-name">
+      <h3 id="expert-name"></h3>
+      <p id="expert-role"></p>
+      <div class="dialog-actions">
+        <a class="btn primary" id="choose-expert" href="#apply">Записаться на консультацию</a
+        ><button type="button" class="btn secondary" id="favorite-expert" aria-pressed="false">
+          В избранное</button
+        ><button type="button" class="btn secondary" id="expert-close">Закрыть</button>
+      </div>
+    </dialog>
+  </body>
 </html>

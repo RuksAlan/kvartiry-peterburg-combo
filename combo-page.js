@@ -123,6 +123,7 @@
   function showExpert(name, role) {
     byId("expert-name").textContent = name;
     byId("expert-role").textContent = role;
+    byId("favorites").close();
     showFavoriteState(name);
     expertDialog.showModal();
   }
@@ -135,13 +136,16 @@
   function renderFavorites() {
     const list = byId("favorite-list");
     list.replaceChildren();
+    if (team) team.closest("details").open = !savedExperts.length;
     if (!savedExperts.length) {
-      const link = document.createElement("a");
-      link.href = byId("experts") ? "#experts" : "index.html#experts";
-      link.textContent = "Выбрать эксперта";
-      link.className = "service-link";
-      link.addEventListener("click", () => byId("favorites").close());
-      list.append("Откройте карточку эксперта и нажмите «В избранное».", link);
+      list.textContent = "Откройте карточку эксперта и нажмите «В избранное».";
+      if (!team) {
+        const link = document.createElement("a");
+        link.href = "index.html#favorites";
+        link.className = "service-link";
+        link.textContent = "Выбрать эксперта";
+        list.append(link);
+      }
     }
     for (const name of savedExperts) {
       const button = document.createElement("button");
@@ -149,7 +153,6 @@
       button.className = "service-link";
       button.textContent = name;
       button.addEventListener("click", () => {
-        byId("favorites").close();
         showExpert(name, people.find(([last, first]) => last + " " + first === name)[2]);
       });
       list.append(button);
@@ -157,6 +160,11 @@
   }
   const team = byId("combo-team");
   if (team) {
+    if (location.hash === "#favorites") {
+      renderFavorites();
+      byId("favorites").showModal();
+      history.replaceState(null, "", location.pathname + location.search);
+    }
     people.slice(0, 3).forEach(([surname, name, role], index) => {
       const figure = document.createElement("figure");
       figure.className = "expert";
@@ -226,7 +234,6 @@
   const scrollPosition = () => Math.max(0, Math.min(scrollY, root.scrollHeight - root.clientHeight));
   let lastY = scrollPosition();
   let anchorTarget = null;
-  let stopFaqTracking;
 
   function revealHeader() {
     root.classList.remove(headerHidden);
@@ -238,10 +245,6 @@
     if (y <= header.offsetHeight || anchorTarget || navigation.matches(".open, :has(details[open])") ||
         header.querySelector(":focus-visible") || document.querySelector("dialog[open]")) {
       revealHeader();
-      return;
-    }
-    if (stopFaqTracking) {
-      lastY = y;
       return;
     }
     const hidden = root.classList.contains(headerHidden);
@@ -265,64 +268,13 @@
     window.addEventListener(event, releaseAnchor, { passive: true });
   }
 
-  for (const card of all("[data-format]")) {
-    card.addEventListener("click", event => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      setPlan(card.dataset.format);
-    });
-  }
-  const questions = all(".faq-toggle");
-  const singleColumnFaq = matchMedia("(max-width: 850px)");
-
-  function keepQuestionInView(question, closingAnswer) {
-    const scroller = document.scrollingElement;
-    const minTop = header.getBoundingClientRect().bottom + 8;
-    const targetTop = Math.max(minTop, question.getBoundingClientRect().top);
-    const controller = new AbortController();
-    const observer = new ResizeObserver(align);
-    function stop() {
-      observer.disconnect();
-      controller.abort();
-      stopFaqTracking = undefined;
-    }
-    function align() {
-      const offset = question.getBoundingClientRect().top - targetTop;
-      if (Math.abs(offset) >= 1) {
-        scroller.scrollBy({ top: offset, behavior: "instant" });
-        lastY = scrollPosition();
-      }
-      if (!closingAnswer || closingAnswer.getBoundingClientRect().height === 0) stop();
-    }
-    stopFaqTracking = stop;
-    for (const event of ["pointerdown", "touchmove", "wheel", "keydown", "resize"]) {
-      window.addEventListener(event, stop, { passive: true, signal: controller.signal });
-    }
-    if (closingAnswer) observer.observe(closingAnswer);
-    align();
-  }
-
-  for (const toggle of questions) {
-    toggle.addEventListener("click", () => {
-      stopFaqTracking?.();
-      const opening = toggle.getAttribute("aria-expanded") === "false";
-      if (opening && singleColumnFaq.matches) {
-        const previous = questions.find(question => question.getAttribute("aria-expanded") === "true");
-        const closesAbove = previous && questions.indexOf(previous) < questions.indexOf(toggle);
-        keepQuestionInView(toggle, closesAbove ? byId(previous.getAttribute("aria-controls")) : null);
-      }
-      for (const question of questions) {
-        const expanded = opening && question === toggle;
-        question.setAttribute("aria-expanded", String(expanded));
-        byId(question.getAttribute("aria-controls")).inert = !expanded;
-      }
-    });
-  }
   const callback = byId("callback");
   const form = byId("general-form") || byId("sp-form");
   const formPosition = document.createComment("Форма консультации");
   form.before(formPosition);
   for (const button of all("[data-callback]")) {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", event => {
+      event.preventDefault();
       closeMenu();
       callback.querySelector(".close-dialog").before(form);
       callback.showModal();
