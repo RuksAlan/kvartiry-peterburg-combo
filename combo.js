@@ -348,7 +348,7 @@ $("lead-back").onclick = () => {
 };
 bindMail($("estimate-form"), report);
 bindMail($("general-form"), () => "Консультация по сделке");
-$("download").onclick = $("dialog-download").onclick = () => {
+function preparePrintSheet() {
   let sheet = $("print-sheet");
   if (!sheet) {
     sheet = node("section");
@@ -356,9 +356,9 @@ $("download").onclick = $("dialog-download").onclick = () => {
     document.body.append(sheet);
   }
   sheet.replaceChildren(
-    node("p", "КВАРТИРЫ САНКТ-ПЕТЕРБУРГА"),
+    node("p", "КВАРТИРЫ САНКТ-ПЕТЕРБУРГА", "print-brand"),
     node("h1", "Ваш персональный расчёт"),
-    node("p", new Date().toLocaleDateString("ru-RU") + " · Предварительное предложение"),
+    node("p", new Date().toLocaleDateString("ru-RU") + " · Предварительный расчёт"),
   );
   for (const side of activeSides()) {
     const part = estimate(side);
@@ -369,16 +369,24 @@ $("download").onclick = $("dialog-download").onclick = () => {
         row.append(node("span", item.title), node("b", amount(part, part.price(item))));
         sheet.append(row);
       }
-    sheet.append(node("p", "Подытог: " + amount(part)));
+    sheet.append(node("p", "Подытог: " + amount(part), "print-subtotal"));
   }
-  sheet.append(
+  const summary = node("div", "", "print-summary");
+  summary.append(
     node("div", "Общая стоимость: " + total(), "print-total"),
     node("p", "Комбо: " + total("combo") + " · Эксклюзив: " + total("exclusive")),
-    node("p", "Разный объём сопровождения. Демонстрационные цены требуют утверждения. Не оферта."),
+    node("p", "Объём услуг в тарифах различается. Цены демонстрационные и требуют утверждения."),
+    node(
+      "p",
+      "Расчёт носит информационный характер и не является публичной офертой. Окончательную стоимость и состав услуг стороны согласуют при заключении договора.",
+      "print-disclaimer",
+    ),
     node("p", "8 (812) 200-46-00 · kvartiry-peterburg.ru"),
   );
-  window.print();
-};
+  sheet.append(summary);
+}
+window.addEventListener("beforeprint", preparePrintSheet);
+$("download").onclick = $("dialog-download").onclick = () => window.print();
 $("copy").onclick = $("dialog-share").onclick = async () => {
   const url = new URL(location.href);
   url.hash = new URLSearchParams({ tariff: JSON.stringify(state) });

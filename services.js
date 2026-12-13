@@ -205,7 +205,7 @@ function details() {
     }
     <section class="sp-section">
     <div class="wrap">
-    <h2>Другие услуги комбо-тарифа</h2>
+    <h2>Как правило, с этой услугой берут</h2>
     <div class="sp-comparison">${others
       .map((other) => {
         const x = tariffStore.slug(other);

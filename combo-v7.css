@@ -2450,6 +2450,12 @@ body:has(dialog[open]) {
   }
 }
 @media print {
+  html:has(dialog[open]) {
+    scrollbar-gutter: auto;
+  }
+  body:has(dialog[open]) {
+    overflow: visible;
+  }
   body {
     background: white;
     color: black;
@@ -2465,21 +2471,64 @@ body:has(dialog[open]) {
   }
   #print-sheet {
     display: block !important;
+    isolation: isolate;
     color: #222;
     background: white;
     font:
       14px/1.5 Arial,
       sans-serif;
   }
+  /* Fixed text repeats on each sheet even when background graphics are disabled. */
+  #print-sheet::before {
+    content: "КВАРТИРЫ САНКТ-ПЕТЕРБУРГА";
+    position: fixed;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-33deg);
+    font: bold 5vw/1 Arial, sans-serif;
+    white-space: nowrap;
+    color: #000;
+    opacity: 0.085;
+  }
+  #print-sheet p.print-brand {
+    color: #934e09;
+    font-weight: bold;
+    letter-spacing: 0.09em;
+  }
   #print-sheet h1 {
     font-size: 28px;
     color: #222;
   }
   #print-sheet h2 {
+    margin: 20px 0 5px;
+    break-after: avoid;
     font-size: 19px;
   }
   #print-sheet p {
     color: #333;
+  }
+  #print-sheet .print-subtotal {
+    margin-top: 8px;
+    font-weight: bold;
+    break-before: avoid;
+  }
+  #print-sheet h2 + p {
+    break-after: avoid;
+  }
+  #print-sheet .print-row,
+  #print-sheet .print-summary {
+    break-inside: avoid;
+  }
+  #print-sheet .print-row b {
+    white-space: nowrap;
+  }
+  #print-sheet .print-disclaimer {
+    margin: 16px 0;
+    padding: 2px 0 2px 12px;
+    border-left: 3px solid #d88a26;
+    font-size: 13px;
+    font-weight: bold;
   }
   #print-sheet .print-row {
     display: flex;
@@ -2491,7 +2540,7 @@ body:has(dialog[open]) {
   #print-sheet .print-total {
     font-size: 27px;
     font-weight: bold;
-    margin: 20px 0;
+    margin: 18px 0 6px;
   }
   @page {
     margin: 18mm;
