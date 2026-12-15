@@ -219,7 +219,7 @@
   });
 
   const mobileDock = document.querySelector(".mobile-dock");
-  new ResizeObserver(() => {
+  if (mobileDock) new ResizeObserver(() => {
     callWidget.style.setProperty("--dock-height", mobileDock.offsetHeight + "px");
   }).observe(mobileDock);
 
@@ -269,21 +269,27 @@
   }
 
   const callback = byId("callback");
-  const form = byId("general-form") || byId("sp-form");
+  const currentForm = () => byId("general-form") || byId("sp-form");
   const formPosition = document.createComment("Форма консультации");
-  form.before(formPosition);
+
   for (const button of all("[data-callback]")) {
     button.addEventListener("click", event => {
       event.preventDefault();
       closeMenu();
+      const form = currentForm();
+      form.before(formPosition);
       callback.querySelector(".close-dialog").before(form);
       callback.showModal();
     });
   }
-  callback.addEventListener("close", () => formPosition.after(form));
+  callback.addEventListener("close", () => {
+    const form = callback.querySelector("form");
+    if (form && formPosition.isConnected) formPosition.replaceWith(form);
+    else form?.remove();
+  });
   byId("expert-close").addEventListener("click", () => expertDialog.close());
   byId("choose-expert").addEventListener("click", () => {
-    const comment = form.elements.comment;
+    const comment = currentForm().elements.comment;
     const name = byId("expert-name").textContent;
     const request = "Хочу записаться к специалисту: " + name;
     const lines = comment.value.split("\n").filter(line => !line.startsWith("Хочу записаться к специалисту: "));

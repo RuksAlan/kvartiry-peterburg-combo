@@ -35,8 +35,8 @@ function breadcrumbs(title) {
     }
     list.append(part);
   }
-  if (title) add("Услуги", "services.html");
-  add(title || "Услуги");
+  if (title) add("Услуги комбо-тарифа", "services.html");
+  add(title || "Услуги комбо-тарифа");
   return nav;
 }
 
@@ -54,7 +54,7 @@ function directory() {
   const count = tariffCatalog.sell.length + tariffCatalog.buy.length;
   wrap.append(
     node("div", "Каталог услуг", "eyebrow"),
-    node("h1", "Все услуги комбо-тарифа"),
+    node("h1", "Услуги комбо-тарифа"),
     node(
       "p",
       pages.size +
@@ -142,9 +142,9 @@ function details() {
         .join("") +
       "</div>"
     : "";
-  document.title = d.title + " — Услуги агентства";
+  document.title = d.title + " — Услуги комбо-тарифа";
   $("service-page").innerHTML = `
-    <div class="wrap sp-top sp-breadcrumb"><a class="sp-back" href="index.html#builder">← Вернуться к моему расчёту</a><a class="sp-back" href="services.html">Все услуги →</a></div>
+    <div class="wrap sp-top sp-breadcrumb"><a class="sp-back" href="index.html#builder">← Вернуться к моему расчёту</a><a class="sp-back" href="services.html">Услуги комбо-тарифа →</a></div>
     <section class="sp-hero">
     <div class="wrap sp-hero-grid">
     <div>
@@ -223,7 +223,7 @@ function details() {
     <div class="wrap sp-two" id="sp-apply">
     <div>
     <div class="eyebrow">Квартиры Санкт-Петербурга</div>
-    <h2>Оставить заявку</h2><p>Обсудите вашу задачу со специалистом агентства.</p><a class="sp-back" href="services.html">Посмотреть все услуги →</a></div>
+    <h2>Оставить заявку</h2><p>Обсудите вашу задачу со специалистом агентства.</p><a class="sp-back" href="services.html">Услуги комбо-тарифа →</a></div>
     <form class="panel lead-form" id="sp-form">
     <div class="sp-form-sum">${m.title}
     <div id="sp-form-price">Стоимость уточняется</div></div><label>Ваше имя<input name="name" autocomplete="name" required placeholder="Как к вам обращаться?"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"></label><label>Комментарий (необязательно)<textarea name="comment" rows="3"></textarea></label><p class="sp-submit-note">Откроется черновик письма в агентство.</p><button class="btn primary" type="submit">Открыть письмо в агентство</button>

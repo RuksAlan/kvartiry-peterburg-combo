@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="combo-v7.css" />
     <script src="tariff-data.js" defer></script>
     <script src="tariff-store.js" defer></script>
+    <script src="site-common.js" defer></script>
     <script src="combo-common.js" defer></script>
     <script src="combo.js" defer></script>
     <script defer src="combo-page.js"></script>
@@ -39,12 +40,13 @@
             <details>
               <summary>Услуги</summary>
               <div class="submenu services-menu">
-                <a href="services.html">Все услуги комбо-тарифа</a>
+                <a href="agency-services.html">Услуги агентства</a>
+                <a href="services.html">Услуги комбо-тарифа</a>
                 <details>
                   <summary>Покупка</summary>
                   <div class="submenu">
-                    <a href="https://kvartiry-peterburg.ru/page-is-under-development/">Купить новостройку</a
-                    ><a href="https://kvartiry-peterburg.ru/uslugi/pokupka/"
+                    <a href="agency-services.html#new">Купить новостройку</a
+                    ><a href="agency-services.html#buy"
                       >Купить жилое или коммерческое помещение</a
                     >
                   </div>
@@ -52,30 +54,32 @@
                 <details>
                   <summary>Продажа</summary>
                   <div class="submenu">
-                    <a href="https://kvartiry-peterburg.ru/uslugi/prodazha/"
+                    <a href="agency-services.html#sell"
                       >Продажа жилой и коммерческой недвижимости</a
-                    ><a href="https://kvartiry-peterburg.ru/uslugi/prodazha-srochnyj-vykup/"
-                      >Продажа / срочный выкуп</a
+                    ><a href="agency-services.html#fast"
+                      >Продажа / срочный выкуп</a>
+                    <a href="agency-services.html#both">Продать и купить</a
                     >
                   </div>
                 </details>
-                <a href="https://kvartiry-peterburg.ru/uslugi/soprovozhdenie/">Юридическое сопровождение</a>
-                <a href="services.html?side=buy&amp;service=odobrenie-ipoteki">Ипотека</a>
+                <a href="agency-services.html#legal">Юридическое сопровождение</a>
+                <a href="agency-services.html#mort">Ипотека</a>
                 <details>
                   <summary>Аренда</summary>
                   <div class="submenu">
-                    <a href="https://kvartiry-peterburg.ru/uslugi/arenda-sdat/">Сдать</a
-                    ><a href="https://kvartiry-peterburg.ru/uslugi/arenda-snyat/">Снять</a
-                    ><a href="https://kvartiry-peterburg.ru/uslugi/sdat-vyshe-rynka/">Сдать выше рынка</a>
+                    <a href="agency-services.html#give">Сдать</a
+                    ><a href="agency-services.html#take">Снять</a
+                    ><a href="agency-services.html#plus">Сдать выше рынка</a>
+                    <a href="agency-services.html#business">Аренда для бизнеса</a>
                   </div>
                 </details>
-                <a href="https://kvartiry-peterburg.ru/page-is-under-development/">Служба приема гостей</a>
+                <a href="agency-services.html#guests">Приём гостей</a>
               </div>
             </details>
             <details>
               <summary>Прайс</summary>
               <div class="submenu">
-                <a href="#builder">Комбо-тариф</a><a href="https://kvartiry-peterburg.ru/price/">Прайс</a>
+                <a href="#builder">Комбо-тариф</a><a href="agency-services.html#prices">Все цены</a>
               </div>
             </details>
             <a href="https://kvartiry-peterburg.ru/#about_work">Отзывы</a>
@@ -238,7 +242,7 @@
                   <p class="plan-note" id="plan-note">Выберите одну или несколько услуг.</p>
                 </div>
               </div>
-              <a class="review-link" href="services.html">Посмотреть все страницы услуг →</a>
+              <a class="review-link" href="services.html">Услуги комбо-тарифа →</a>
               <div id="groups"></div>
               <div id="recommend" hidden></div>
               <div id="exclusive-info" class="exclusive-info" hidden>
@@ -430,6 +434,9 @@
               </button>
             </h3>
             <div class="footer-items" id="footer-company">
+              <a href="agency-services.html">Услуги агентства</a>
+              <a href="services.html">Услуги комбо-тарифа</a>
+              <a href="agency-services.html#prices">Все цены</a>
               <a href="https://kvartiry-peterburg.ru/">О компании</a><a href="#experts">Наша команда</a
               ><a href="https://kvartiry-peterburg.ru/novosti/">Новости</a
               ><a href="https://kvartiry-peterburg.ru/page-is-under-development/">Вакансии</a
@@ -449,15 +456,16 @@
               </button>
             </h3>
             <div class="footer-items" id="footer-services">
-              <a href="https://kvartiry-peterburg.ru/page-is-under-development/">Купить новостройку</a
-              ><a href="https://kvartiry-peterburg.ru/uslugi/pokupka/"
+              <a href="agency-services.html#new">Купить новостройку</a
+              ><a href="agency-services.html#buy"
                 >Купить жилое или коммерческое помещение</a
-              ><a href="https://kvartiry-peterburg.ru/uslugi/prodazha/"
+              ><a href="agency-services.html#sell"
                 >Продажа жилой и коммерческой недвижимости</a
-              ><a href="https://kvartiry-peterburg.ru/uslugi/prodazha-srochnyj-vykup/"
-                >Продажа / срочный выкуп</a
-              ><a href="https://kvartiry-peterburg.ru/uslugi/soprovozhdenie/">Юридическое сопровождение</a
-              ><a href="services.html?side=buy&amp;service=odobrenie-ipoteki">Ипотека</a>
+              ><a href="agency-services.html#fast"
+                >Продажа / срочный выкуп</a>
+                    <a href="agency-services.html#both">Продать и купить</a
+              ><a href="agency-services.html#legal">Юридическое сопровождение</a
+              ><a href="agency-services.html#mort">Ипотека</a>
             </div>
           </nav>
           <nav aria-label="Аренда и другие услуги">
@@ -468,10 +476,11 @@
               </button>
             </h3>
             <div class="footer-items" id="footer-rent">
-              <a href="https://kvartiry-peterburg.ru/uslugi/arenda-sdat/">Сдать</a
-              ><a href="https://kvartiry-peterburg.ru/uslugi/arenda-snyat/">Снять</a
-              ><a href="https://kvartiry-peterburg.ru/uslugi/sdat-vyshe-rynka/">Сдать выше рынка</a
-              ><a href="https://kvartiry-peterburg.ru/page-is-under-development/">Служба приема гостей</a
+              <a href="agency-services.html#give">Сдать</a
+              ><a href="agency-services.html#take">Снять</a
+              ><a href="agency-services.html#plus">Сдать выше рынка</a>
+                    <a href="agency-services.html#business">Аренда для бизнеса</a
+              ><a href="agency-services.html#guests">Приём гостей</a
               ><a href="https://kvartiry-peterburg.ru/domarest/">Домашний арест</a>
             </div>
           </nav>
