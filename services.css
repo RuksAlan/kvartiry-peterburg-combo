@@ -285,7 +285,7 @@
     right: 0;
     background: #292a2df7;
     border-top: 1px solid #555;
-    padding: 11px 14px max(11px, env(safe-area-inset-bottom));
+    padding: 11px 14px calc(11px + env(safe-area-inset-bottom));
     gap: 10px;
     align-items: center;
     z-index: 8;
@@ -623,7 +623,4 @@
 
 .services-page .breadcrumbs {
   line-height: 1.48;
-}
-.services-page .sp-dock:not([hidden]) ~ .call-widget {
-  bottom: calc(var(--dock-height, 0px) + 16px);
 }

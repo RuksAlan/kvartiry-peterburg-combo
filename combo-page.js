@@ -228,6 +228,38 @@
     document.documentElement.style.setProperty("--measured-header", header.offsetHeight + "px");
   }).observe(header);
 
+  // Keep the floating call button clear of controls when there is no bottom bar.
+  const compactScreen = matchMedia("(max-width: 760px)");
+  function placePhone() {
+    if (!callOptions.hidden) return;
+    let lift = 0;
+    if (compactScreen.matches && !mobileDock?.offsetHeight && innerHeight >= 480) {
+      const edge = callWidget.offsetLeft;
+      const height = callWidget.offsetHeight;
+      const base = callWidget.offsetTop + height;
+      const limit = Math.min(140, base - header.offsetHeight - 225);
+      const controls = document.querySelectorAll("main :is(button, input, select, textarea, .btn, h1, h2, .rate span, .rent15 label), footer :is(a, button)");
+      for (let i = controls.length - 1; i >= 0; i--) {
+        const rect = controls[i].getBoundingClientRect();
+        if (rect.right < edge - 6 || rect.bottom < base - lift - height - 6 || rect.top > base - lift + 6) continue;
+        if (controls[i].matches("h1, h2")) {
+          const text = document.createRange();
+          text.selectNodeContents(controls[i]);
+          if (text.getBoundingClientRect().right < edge - 6) continue;
+        }
+        const next = Math.ceil(base - rect.top + 6);
+        if (next > limit) break;
+        lift = next;
+      }
+    }
+    callWidget.style.setProperty("--phone-lift", lift + "px");
+  }
+  window.addEventListener("scrollend", placePhone);
+  window.addEventListener("resize", placePhone);
+  window.addEventListener("hashchange", placePhone);
+  window.addEventListener("load", placePhone);
+  document.fonts.ready.then(placePhone);
+
   // Keep the sticky header's space in the document while its visible edge moves.
   const root = document.documentElement;
   const headerHidden = "combo-header-hidden";

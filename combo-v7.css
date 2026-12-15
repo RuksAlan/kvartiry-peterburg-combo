@@ -2325,6 +2325,7 @@ body:has(dialog[open]) {
   }
   .call-widget {
     right: 12px;
+    transform: translateY(calc(-1 * var(--phone-lift, 0px)));
   }
   .crumb-wrap {
     padding-top: 16px;
@@ -2429,7 +2430,43 @@ body:has(dialog[open]) {
     width: 30vw;
   }
 }
-@media (max-height: 560px) {
+@media (max-width: 760px) {
+  /* Reserve the right end of the action bar for the phone. */
+  body .mobile-dock:not(.dock-hidden, [hidden]) {
+    padding-right: calc(70px + env(safe-area-inset-right));
+  }
+  .mobile-dock:not(.dock-hidden, [hidden]) ~ .call-widget {
+    right: calc(12px + env(safe-area-inset-right));
+    transform: none;
+    bottom: calc((var(--dock-height, 76px) - 46px + env(safe-area-inset-bottom)) / 2);
+  }
+  .mobile-dock:not(.dock-hidden, [hidden]) ~ .call-widget #call-options {
+    bottom: calc((var(--dock-height, 76px) + 46px - env(safe-area-inset-bottom)) / 2 + 8px);
+  }
+  .mobile-dock .btn {
+    max-width: 52%;
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  .mobile-dock small {
+    font-size: 12px;
+  }
+  .mobile-dock strong {
+    font-size: clamp(18px, 5vw, 23px);
+  }
+}
+@media (max-width: 760px) and (max-height: 480px) {
+  #call-options {
+    max-height: calc(100dvh - var(--measured-header, 80px) - var(--dock-height, 0px) - 24px);
+  }
+  #call-options a {
+    padding-block: 6px;
+  }
+  #call-options small {
+    display: none;
+  }
+}
+@media (max-height: 560px), (max-width: 760px) and (max-height: 680px) {
   #request-dialog[open] {
     display: block;
     overflow: auto;
@@ -2437,6 +2474,8 @@ body:has(dialog[open]) {
   #request-dialog .result-scroll {
     overflow: visible;
   }
+}
+@media (max-height: 560px) {
   .summary-panel {
     position: static;
   }

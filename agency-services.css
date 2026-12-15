@@ -1026,7 +1026,7 @@
     font-size: 16px;
   }
   :where(.agency-content) .rent15 input {
-    font-size: 23px;
+    font-size: clamp(18px, 5.6vw, 23px);
   }
 }
 :where(.agency-content) .disclosure,
